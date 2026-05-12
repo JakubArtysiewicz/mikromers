@@ -19,7 +19,7 @@ services:
 
     ports:
       - '5432:5432'
-  
+
     logging:
       driver: "local"
 
@@ -36,7 +36,9 @@ services:
 
 
   mikromers:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: on-failure:3
     depends_on:
       postgres:
