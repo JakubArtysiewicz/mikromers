@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class MikromersApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(MikromersApplication.class, args);
-	}
-
+  public static void main(String[] args) {
+    SpringApplication.run(MikromersApplication.class, args);
+  }
 }
