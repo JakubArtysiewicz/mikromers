@@ -71,3 +71,11 @@ spotless {
         endWithNewline()
     }
 }
+
+tasks.named("spotlessJava") {
+    dependsOn("vaadinPrepareFrontend")
+}
+
+tasks.named("spotlessCheck") {
+    dependsOn("vaadinPrepareFrontend")
+}
