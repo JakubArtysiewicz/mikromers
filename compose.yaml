@@ -1,54 +1,78 @@
 services:
 
-  postgres:
+  mikromers-postgres:
 
     image: 'postgres:latest'
 
     restart: on-failure:3
 
     environment:
-      POSTGRES_DB: mydatabase
+      POSTGRES_DB: mikromers
       POSTGRES_PASSWORD: secret
       POSTGRES_USER: myuser
 
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U myuser -d mydatabase" ]
+      test: [ "CMD-SHELL", "pg_isready -U myuser -d mikromers" ]
       interval: 10s
       timeout: 3s
       retries: 6
 
     ports:
-      - '5432:5432'
+      - '5438:5432'
 
     logging:
       driver: "local"
 
-  rabbitmq:
+  mikromers-rabbitmq:
+
     image: 'rabbitmq:latest'
+
     restart: on-failure:3
+
     environment:
       RABBITMQ_DEFAULT_PASS: secret
       RABBITMQ_DEFAULT_USER: myuser
+
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
     ports:
-      - '5672:5672'
+      - '5678:5672'
+
     logging:
       driver: "local"
 
 
   mikromers:
+
     build:
       context: .
       dockerfile: Dockerfile
     restart: on-failure:3
+
     depends_on:
-      postgres:
+      mikromers-postgres:
         condition: service_healthy
-      rabbitmq:
+      mikromers-rabbitmq:
         condition: service_healthy
+
     ports:
-      - "8080:8080"
+      - "8084:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://mikromers-postgres:5432/mikromers
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: secret
+
+      SPRING_RABBITMQ_HOST: mikromers-rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: myuser
+      SPRING_RABBITMQ_PASSWORD: secret
+
     logging:
       driver: "local"
-    environment:
-      SPRING_DATASOURCE_URL:
+
 
