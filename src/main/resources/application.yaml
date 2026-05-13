@@ -1,5 +1,18 @@
 spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5438/mikromers
+    username: myuser
+    password: secret
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
   application:
     name: mikromers
+
 vaadin:
   launch-browser: true
