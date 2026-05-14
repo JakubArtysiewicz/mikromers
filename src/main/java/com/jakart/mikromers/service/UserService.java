@@ -1,6 +1,8 @@
 package com.jakart.mikromers.service;
 
+import com.jakart.mikromers.dto.CreateUserRequest;
 import com.jakart.mikromers.dto.UserDto;
+import com.jakart.mikromers.dto.UserItemsDto;
 import com.jakart.mikromers.model.User;
 import com.jakart.mikromers.repository.UserRepository;
 import java.util.List;
@@ -26,7 +28,27 @@ public class UserService {
         .toList();
   }
 
-  public User createUSer(String nickname, String name, String surname) {
-    return userRepository.save(new User(nickname, name, surname));
+  public UserDto getUserById(Long id) {
+    User user = userRepository.findById(id).orElseThrow();
+    return new UserDto(
+        user.getId(),
+        user.getName(),
+        user.getSurname(),
+        user.getNickname(),
+        user.getItems().stream()
+            .map(
+                item ->
+                    new UserItemsDto(
+                        item.getId(), item.getName(), item.getPrice(), item.getItemType()))
+            .toList());
+  }
+
+  public void createUser(CreateUserRequest request) {
+    User user = new User();
+    user.setName(request.getName());
+    user.setSurname(request.getSurname());
+    user.setNickname(request.getNickname());
+
+    userRepository.save(user);
   }
 }

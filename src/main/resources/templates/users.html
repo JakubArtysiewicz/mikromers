@@ -1,31 +1,76 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
 
 <head>
-    <title>Users</title>
+
+    <title>
+        Users
+    </title>
+
 </head>
 
 <body>
 
-<h1>Users</h1>
+<div layout:fragment="content">
 
-<table border="1">
+    <div class="card shadow">
 
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Surname</th>
-        <th>Nickname</th>
-    </tr>
+        <div class="card-body">
 
-    <tr th:each="user : ${users}">
-        <td th:text="${user.id}"></td>
-        <td th:text="${user.name}"></td>
-        <td th:text="${user.surname}"></td>
-        <td th:text="${user.nickname}"></td>
-    </tr>
+            <h1 class="mb-4">
+                Users
+            </h1>
 
-</table>
+            <a href="/user/add"
+               class="btn btn-primary">
+                Add User
+            </a>
+
+            <table class="table table-hover table-striped">
+
+                <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Surname</th>
+                    <th>Nickname</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="user : ${users}">
+
+                    <td>
+
+                        <a th:href="@{/users/{id}(id=${user.id})}"
+                           th:text="${user.id}">
+                        </a>
+
+                    </td>
+
+                    <td th:text="${user.name}"></td>
+
+                    <td th:text="${user.surname}"></td>
+
+                    <td th:text="${user.nickname}"></td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>

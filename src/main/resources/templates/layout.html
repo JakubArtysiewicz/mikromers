@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+
+    <title layout:title-pattern="$CONTENT_TITLE - Mikromers">
+        Mikromers
+    </title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand"
+           href="/users-view">
+
+            Mikromers
+
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div layout:fragment="content">
+
+    </div>
+
+</div>
+
+</body>
+</html>
