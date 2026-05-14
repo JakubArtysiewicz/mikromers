@@ -18,10 +18,9 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  private String email;
   private String nickname;
-
   private String name;
-
   private String surname;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)

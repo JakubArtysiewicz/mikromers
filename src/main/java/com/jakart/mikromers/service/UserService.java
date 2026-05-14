@@ -54,15 +54,18 @@ public class UserService {
     userRepository.save(user);
   }
 
-  public Page<UserDto> searchUsers(Long id, String name, String surname, String nickname, Pageable pageable) {
+  public Page<UserDto> searchUsers(
+      Long id, String name, String surname, String nickname, Pageable pageable) {
 
     return userRepository
-        .searchUsers(
-            id, name, surname, nickname,pageable)
+        .searchUsers(id, name, surname, nickname, pageable)
         .map(
             user ->
                 new UserDto(
-                    user.getId(), user.getName(), user.getSurname(), user.getNickname(), List.of()
-                ));
+                    user.getId(),
+                    user.getName(),
+                    user.getSurname(),
+                    user.getNickname(),
+                    List.of()));
   }
 }
