@@ -7,6 +7,8 @@ import com.jakart.mikromers.model.User;
 import com.jakart.mikromers.repository.UserRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -50,5 +52,17 @@ public class UserService {
     user.setNickname(request.getNickname());
 
     userRepository.save(user);
+  }
+
+  public Page<UserDto> searchUsers(Long id, String name, String surname, String nickname, Pageable pageable) {
+
+    return userRepository
+        .searchUsers(
+            id, name, surname, nickname,pageable)
+        .map(
+            user ->
+                new UserDto(
+                    user.getId(), user.getName(), user.getSurname(), user.getNickname(), List.of()
+                ));
   }
 }
