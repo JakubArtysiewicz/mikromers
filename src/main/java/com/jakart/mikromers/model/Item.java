@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -15,7 +18,10 @@ public class Item {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  private String name;
+  private String title;
+
+  @Column(length = 2000)
+  private String description;
 
   private double price;
 
@@ -25,4 +31,12 @@ public class Item {
 
   @Enumerated(EnumType.STRING)
   private ItemType itemType;
+
+  @OneToMany(
+          mappedBy = "item",
+          cascade = CascadeType.ALL,
+          orphanRemoval = true
+  )
+  private List<ItemImage> images = new ArrayList<>();
+
 }

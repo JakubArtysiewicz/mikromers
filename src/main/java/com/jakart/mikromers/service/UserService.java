@@ -53,7 +53,7 @@ public class UserService {
                         .map(
                                 item ->
                                         new UserItemsDto(
-                                                item.getId(), item.getName(), item.getPrice(), item.getItemType()))
+                                                item.getId(), item.getTitle(), item.getPrice(), item.getItemType()))
                         .toList());
     }
 
