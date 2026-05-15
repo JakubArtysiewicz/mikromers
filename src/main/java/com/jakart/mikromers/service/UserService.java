@@ -3,12 +3,16 @@ package com.jakart.mikromers.service;
 import com.jakart.mikromers.dto.CreateUserRequest;
 import com.jakart.mikromers.dto.UserDto;
 import com.jakart.mikromers.dto.UserItemsDto;
+import com.jakart.mikromers.model.Account;
 import com.jakart.mikromers.model.User;
+import com.jakart.mikromers.model.types.AccountRole;
+import com.jakart.mikromers.repository.AccountRepository;
 import com.jakart.mikromers.repository.UserRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,6 +20,8 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
   private final UserRepository userRepository;
+  private final AccountRepository accountRepository;
+  private final PasswordEncoder passwordEncoder;
 
   public List<User> getAllUsers() {
     return userRepository.findAll();
@@ -26,7 +32,11 @@ public class UserService {
         .map(
             user ->
                 new UserDto(
-                    user.getId(), user.getName(), user.getSurname(), user.getNickname(), List.of()))
+                    user.getId(),
+                    user.getAccount().getName(),
+                    user.getAccount().getSurname(),
+                    user.getAccount().getUsername(),
+                    List.of()))
         .toList();
   }
 
@@ -34,9 +44,9 @@ public class UserService {
     User user = userRepository.findById(id).orElseThrow();
     return new UserDto(
         user.getId(),
-        user.getName(),
-        user.getSurname(),
-        user.getNickname(),
+        user.getAccount().getName(),
+        user.getAccount().getSurname(),
+        user.getAccount().getUsername(),
         user.getItems().stream()
             .map(
                 item ->
@@ -46,26 +56,35 @@ public class UserService {
   }
 
   public void createUser(CreateUserRequest request) {
+
+    Account account = new Account();
+    account.setUsername(request.getUsername());
+    account.setPassword(passwordEncoder.encode(request.getPassword()));
+    account.setName(request.getName());
+    account.setSurname(request.getSurname());
+    account.setEmail(request.getEmail());
+    account.setRole(AccountRole.USER);
+
+    accountRepository.save(account);
+
     User user = new User();
-    user.setName(request.getName());
-    user.setSurname(request.getSurname());
-    user.setNickname(request.getNickname());
+    user.setAccount(account);
 
     userRepository.save(user);
   }
 
   public Page<UserDto> searchUsers(
-      Long id, String name, String surname, String nickname, Pageable pageable) {
+      Long id, String name, String surname, String username, Pageable pageable) {
 
     return userRepository
-        .searchUsers(id, name, surname, nickname, pageable)
+        .searchUsers(id, name, surname, username, pageable)
         .map(
             user ->
                 new UserDto(
                     user.getId(),
-                    user.getName(),
-                    user.getSurname(),
-                    user.getNickname(),
+                    user.getAccount().getName(),
+                    user.getAccount().getSurname(),
+                    user.getAccount().getUsername(),
                     List.of()));
   }
 }

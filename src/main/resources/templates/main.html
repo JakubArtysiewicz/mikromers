@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+
+<head>
+
+    <title>
+        Mikromers
+    </title>
+
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container py-5">
+
+        <!-- HERO -->
+
+        <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow">
+
+            <div class="container-fluid py-4">
+
+                <h1 class="display-4 fw-bold mb-3">
+
+                    Welcome to Mikromers
+
+                </h1>
+
+                <p class="col-md-8 fs-5 text-light">
+
+                    Manage users, accounts and items
+                    in one modern admin panel.
+
+                </p>
+
+                <a href="/users?id=&name=&surname=&username="
+                   class="btn btn-primary btn-lg mt-3">
+
+                    Open Users
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="row g-4">
+
+            <!-- USERS -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow h-100 border-0">
+
+                    <div class="card-body">
+
+                        <h3 class="card-title mb-3">
+
+                            Users
+
+                        </h3>
+
+                        <p class="card-text text-muted">
+
+                            Browse users, search accounts
+                            and manage profiles.
+
+                        </p>
+
+                        <a href="/users?id=&name=&surname=&username="
+                           class="btn btn-outline-primary">
+
+                            Open
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ADD USER -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow h-100 border-0">
+
+                    <div class="card-body">
+
+                        <h3 class="card-title mb-3">
+
+                            Add User
+
+                        </h3>
+
+                        <p class="card-text text-muted">
+
+                            Create new accounts
+                            and manage access.
+
+                        </p>
+
+                        <a href="/user/add"
+                           class="btn btn-outline-success">
+
+                            Create
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ACCOUNT -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow h-100 border-0">
+
+                    <div class="card-body">
+
+                        <h3 class="card-title mb-3">
+
+                            Logged User
+
+                        </h3>
+
+                        <p class="text-muted mb-2">
+
+                            Currently authenticated as:
+
+                        </p>
+
+                        <h5 class="mb-4">
+
+                            <span
+                                    sec:authentication="name">
+                            </span>
+
+                        </h5>
+
+                        <form th:action="@{/logout}"
+                              method="post">
+
+                            <button class="btn btn-outline-danger">
+
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

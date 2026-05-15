@@ -25,6 +25,4 @@ public class Item {
 
   @Enumerated(EnumType.STRING)
   private ItemType itemType;
-
-  public Item() {}
 }

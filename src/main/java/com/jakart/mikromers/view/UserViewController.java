@@ -21,19 +21,23 @@ public class UserViewController {
       @RequestParam(required = false) Long id,
       @RequestParam(required = false) String name,
       @RequestParam(required = false) String surname,
-      @RequestParam(required = false) String nickname,
+      @RequestParam(required = false) String username,
       @RequestParam(defaultValue = "0") int page,
       Model model) {
-      Page<UserDto> usersPage =
-      userService.searchUsers(id,name,surname,nickname, PageRequest.of(page,50));
+    if (id == null && name == null && surname == null && username == null) {
+
+      return "redirect:/users?id=&name=&surname=&username=";
+    }
+    Page<UserDto> usersPage =
+        userService.searchUsers(id, name, surname, username, PageRequest.of(page, 50));
 
     model.addAttribute("users", usersPage.getContent());
-    model.addAttribute("currentPage",page);
-    model.addAttribute("totalPages",usersPage.getTotalPages());
+    model.addAttribute("currentPage", page);
+    model.addAttribute("totalPages", usersPage.getTotalPages());
     model.addAttribute("id", id);
     model.addAttribute("name", name);
     model.addAttribute("surname", surname);
-    model.addAttribute("nickname", nickname);
+    model.addAttribute("username", username);
     return "users";
   }
 
@@ -45,13 +49,13 @@ public class UserViewController {
 
   @GetMapping("/user/add")
   public String addUserView(Model model) {
-    Model user = model.addAttribute("user", new CreateUserRequest());
+    model.addAttribute("user", new CreateUserRequest());
     return "add-user";
   }
 
   @PostMapping("/user/add")
   public String addUser(@ModelAttribute CreateUserRequest request) {
     userService.createUser(request);
-    return "redirect:/users?id=&name=&surname=&nickname=";
+    return "redirect:/users?id=&name=&surname=&username=";
   }
 }

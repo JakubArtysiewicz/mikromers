@@ -10,10 +10,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateUserRequest {
-
   private String name;
-
   private String surname;
-
-  private String nickname;
+  private String username;
+  private String email;
+  private String password;
 }

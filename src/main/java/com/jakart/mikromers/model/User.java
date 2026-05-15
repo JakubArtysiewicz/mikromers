@@ -18,17 +18,10 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  private String email;
-  private String nickname;
-  private String name;
-  private String surname;
+  @JoinColumn(name = "account_id")
+  @OneToOne
+  private Account account;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
   private List<Item> items = new ArrayList<>();
-
-  public User(String nickname, String name, String surname) {
-    this.nickname = nickname;
-    this.name = name;
-    this.surname = surname;
-  }
 }

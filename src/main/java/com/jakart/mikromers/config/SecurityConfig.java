@@ -19,7 +19,6 @@ public class SecurityConfig {
 
   @Bean
   public PasswordEncoder passwordEncoder() {
-
     return new BCryptPasswordEncoder();
   }
 
@@ -39,7 +38,7 @@ public class SecurityConfig {
     http.authorizeHttpRequests(
             auth ->
                 auth.requestMatchers("/login", "/css/**").permitAll().anyRequest().authenticated())
-        .formLogin(form -> form.defaultSuccessUrl("/users", true).permitAll());
+        .formLogin(form -> form.defaultSuccessUrl("/main", true).permitAll());
 
     return http.build();
   }

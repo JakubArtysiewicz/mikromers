@@ -66,10 +66,10 @@
                 <div class="col-md-3">
 
                     <input type="text"
-                           name="nickname"
-                           th:value="${nickname}"
+                           name="username"
+                           th:value="${username}"
                            class="form-control"
-                           placeholder="Search nickname">
+                           placeholder="Search username">
 
                 </div>
 
@@ -92,7 +92,7 @@
                     <th>ID</th>
                     <th>Name</th>
                     <th>Surname</th>
-                    <th>Nickname</th>
+                    <th>username</th>
                 </tr>
 
                 </thead>
@@ -113,7 +113,7 @@
 
                     <td th:text="${user.surname}"></td>
 
-                    <td th:text="${user.nickname}"></td>
+                    <td th:text="${user.username}"></td>
 
                 </tr>
 
@@ -140,7 +140,7 @@
                     id=${id},
                     name=${name},
                     surname=${surname},
-                    nickname=${nickname}
+                    username=${username}
                )}">
 
                             ←
@@ -165,7 +165,7 @@
                     id=${id},
                     name=${name},
                     surname=${surname},
-                    nickname=${nickname}
+                    username=${username}
                )}">
                         </a>
 
@@ -187,7 +187,7 @@
                     id=${id},
                     name=${name},
                     surname=${surname},
-                    nickname=${nickname}
+                    username=${username}
                )}">
 
                             →
