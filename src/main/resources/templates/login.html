@@ -81,8 +81,11 @@
 
                 </div>
 
-                <div class="text-center mt-3">
+                <div th:if="${success}" class="alert alert-success text-center mt-3">
+                    [[${success}]]
+                </div>
 
+                <div class="text-center mt-3">
                     <a th:href="@{/register}">
                         Don't have an account? Register
                     </a>
