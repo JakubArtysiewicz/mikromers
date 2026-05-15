@@ -47,7 +47,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/css/**").permitAll()
+                        .requestMatchers("/","/register", "/login", "/css/**").permitAll()
                         .anyRequest().authenticated()
                 )
 
