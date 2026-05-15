@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html
         xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
 <head>
@@ -29,11 +30,15 @@
         </a>
 
         <a class="navbar-brand"
-           href="#"
-           th:text="${#authentication.name}">
-
+           sec:authorize="isAnonymous()"
+           th:href="@{/login}">
+            Login
         </a>
 
+        <a class="navbar-brand"
+           sec:authorize="isAuthenticated()"
+           th:text="${#authentication.name}">
+        </a>
     </div>
 
 </nav>

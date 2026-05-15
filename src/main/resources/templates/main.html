@@ -3,12 +3,13 @@
 <html
         xmlns:th="http://www.thymeleaf.org"
         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
         layout:decorate="~{layout}">
 
 <head>
 
     <title>
-        Mikromers
+        Main
     </title>
 
 </head>
@@ -19,22 +20,23 @@
 
     <div class="container py-5">
 
-        <!-- HERO -->
+        <!-- LOGGED -->
 
-        <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow">
+        <div sec:authorize="isAuthenticated()">
 
-            <div class="container-fluid py-4">
+            <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow">
 
-                <h1 class="display-4 fw-bold mb-3">
+                <h1 class="display-5 fw-bold">
 
-                    Welcome to Mikromers
+                    Welcome back
+
+                    <span sec:authentication="name"></span>
 
                 </h1>
 
-                <p class="col-md-8 fs-5 text-light">
+                <p class="fs-5 text-light mt-3">
 
-                    Manage users, accounts and items
-                    in one modern admin panel.
+                    Manage users and accounts.
 
                 </p>
 
@@ -47,122 +49,128 @@
 
             </div>
 
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h3>
+                                Users
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Browse all users.
+
+                            </p>
+
+                            <a href="/users?id=&name=&surname=&username="
+                               class="btn btn-outline-primary">
+
+                                Open
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h3>
+                                Add User
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Create new accounts.
+
+                            </p>
+
+                            <a href="/user/add"
+                               class="btn btn-outline-success">
+
+                                Create
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h3>
+                                Logout
+                            </h3>
+
+                            <p class="text-muted">
+
+                                End current session.
+
+                            </p>
+
+                            <form th:action="@{/logout}"
+                                  method="post">
+
+                                <button
+                                        class="btn btn-outline-danger">
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- CARDS -->
+        <!-- NOT LOGGED -->
 
-        <div class="row g-4">
+        <div sec:authorize="!isAuthenticated()">
 
-            <!-- USERS -->
+            <div class="p-5 bg-light rounded-4 shadow text-center">
 
-            <div class="col-md-4">
+                <h1 class="display-4 fw-bold mb-4">
 
-                <div class="card shadow h-100 border-0">
+                    Welcome to Mikromers
 
-                    <div class="card-body">
+                </h1>
 
-                        <h3 class="card-title mb-3">
+                <p class="fs-5 text-muted mb-4">
 
-                            Users
+                    Login to manage users and items.
 
-                        </h3>
+                </p>
 
-                        <p class="card-text text-muted">
+                <a href="/login"
+                   class="btn btn-primary btn-lg">
 
-                            Browse users, search accounts
-                            and manage profiles.
+                    Login
 
-                        </p>
-
-                        <a href="/users?id=&name=&surname=&username="
-                           class="btn btn-outline-primary">
-
-                            Open
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- ADD USER -->
-
-            <div class="col-md-4">
-
-                <div class="card shadow h-100 border-0">
-
-                    <div class="card-body">
-
-                        <h3 class="card-title mb-3">
-
-                            Add User
-
-                        </h3>
-
-                        <p class="card-text text-muted">
-
-                            Create new accounts
-                            and manage access.
-
-                        </p>
-
-                        <a href="/user/add"
-                           class="btn btn-outline-success">
-
-                            Create
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- ACCOUNT -->
-
-            <div class="col-md-4">
-
-                <div class="card shadow h-100 border-0">
-
-                    <div class="card-body">
-
-                        <h3 class="card-title mb-3">
-
-                            Logged User
-
-                        </h3>
-
-                        <p class="text-muted mb-2">
-
-                            Currently authenticated as:
-
-                        </p>
-
-                        <h5 class="mb-4">
-
-                            <span
-                                    sec:authentication="name">
-                            </span>
-
-                        </h5>
-
-                        <form th:action="@{/logout}"
-                              method="post">
-
-                            <button class="btn btn-outline-danger">
-
-                                Logout
-
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </div>
+                </a>
 
             </div>
 

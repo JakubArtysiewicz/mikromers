@@ -37,8 +37,8 @@ public class SecurityConfig {
 
     http.authorizeHttpRequests(
             auth ->
-                auth.requestMatchers("/login", "/css/**").permitAll().anyRequest().authenticated())
-        .formLogin(form -> form.defaultSuccessUrl("/main", true).permitAll());
+                auth.requestMatchers("/","/login", "/css/**").permitAll().anyRequest().authenticated())
+            .formLogin(form -> form.defaultSuccessUrl("/", true).permitAll());
 
     return http.build();
   }
