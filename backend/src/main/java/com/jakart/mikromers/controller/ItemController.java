@@ -31,66 +31,12 @@ public class ItemController {
     private final ItemRepository itemRepository;
     private final CategoryRepository categoryRepository;
     private final ItemService itemService;
-//
-//    @GetMapping("/me/items")
-//    public String myItems(Authentication authentication) {
-//
-//        String username = authentication.getName();
-//
-//        User user = userRepository
-//                .findByAccountUsername(username)
-//                .orElseThrow();
-//
-//        return "redirect:/user/" + user.getId() + "/items";
-//    }
 
-    @GetMapping("/items/{id}")
-    public String itemPage(
-            @PathVariable Long id,
-            Model model
-    ) {
-
-        Item item = itemRepository
-                .findById(id)
+    @GetMapping("/api/items/{id}")
+    public Item getItem(@PathVariable Long id) {
+        return itemRepository.findById(id)
                 .orElseThrow();
-
-        model.addAttribute("item", item);
-
-        return "item";
     }
-
-//    @GetMapping("/user/{id}")
-//    public String userProfile(
-//            @PathVariable Long id,
-//            Model model
-//    ) {
-//        User user = userRepository.findById(id)
-//                .orElseThrow();
-//        List<Item> items = itemRepository.findByUserId(id);
-//        model.addAttribute("user", user);
-//        return "user-profile";
-//    }
-
-//    @GetMapping("/user/{id}")
-//    public String userProfile(
-//            @PathVariable Long id,
-//            @RequestParam(defaultValue = "0") int page,
-//            Model model
-//    ) {
-//
-//        User user = userRepository.findById(id)
-//                .orElseThrow();
-//
-//        Pageable pageable = PageRequest.of(page, 10);
-//
-//        Page<Item> itemsPage = itemRepository.findByUserId(id, pageable);
-//
-//        model.addAttribute("user", user);
-//        model.addAttribute("itemsPage", itemsPage);
-//
-//        return "user-details";
-//    }
-
 
     @GetMapping("/items/create")
     public String createPage(Model model) {

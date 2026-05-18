@@ -91,54 +91,55 @@
 #      - mikromers-backend
 #    logging:
 #      driver: "local"
+services:
 
-mikromers-backend:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: mikromers
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5438:5432"
 
-  build:
-    context: .
-    dockerfile: backend/Dockerfile
+  rabbitmq:
+    image: rabbitmq:latest
+    environment:
+      RABBITMQ_DEFAULT_USER: myuser
+      RABBITMQ_DEFAULT_PASS: secret
+    ports:
+      - "5678:5672"
 
-  restart: on-failure:3
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mikromers
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: secret
 
-  env_file:
-    - backend/.env
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: myuser
+      SPRING_RABBITMQ_PASSWORD: secret
 
-  depends_on:
-    mikromers-postgres:
-      condition: service_healthy
-    mikromers-rabbitmq:
-      condition: service_healthy
+    depends_on:
+      - postgres
+      - rabbitmq
 
-  ports:
-    - "8084:8080"
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
 
-  environment:
-    SPRING_DATASOURCE_URL: jdbc:postgresql://mikromers-postgres:5432/mikromers
-    SPRING_DATASOURCE_USERNAME: myuser
-    SPRING_DATASOURCE_PASSWORD: secret
-
-    SPRING_RABBITMQ_HOST: mikromers-rabbitmq
-    SPRING_RABBITMQ_PORT: 5672
-    SPRING_RABBITMQ_USERNAME: myuser
-    SPRING_RABBITMQ_PASSWORD: secret
-
-  logging:
-    driver: "local"
-
-
-mikromers-frontend:
-
-  build:
-    context: ./frontend
-    dockerfile: Dockerfile
-
-  restart: on-failure:3
-
-  ports:
-    - "3000:80"
-
-  depends_on:
-    - mikromers-backend
-
-  logging:
-    driver: "local"
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./frontend/dist:/usr/share/nginx/html
+    depends_on:
+      - frontend
+      - backend
