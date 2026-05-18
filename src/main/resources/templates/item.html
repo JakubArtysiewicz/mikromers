@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+
+<div layout:fragment="content">
+
+    <div class="row g-5">
+
+        <!-- LEFT -->
+
+        <div class="col-md-7">
+
+            <!-- MAIN IMAGE -->
+
+            <img
+                    th:if="${item.mainImageUrl != null}"
+                    th:src="${item.mainImageUrl}"
+                    class="img-fluid rounded shadow-sm mb-3"
+                    style="
+                        width: 100%;
+                        height: 600px;
+                        object-fit: cover;
+                    ">
+
+            <!-- GALLERY -->
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                <img
+                        th:each="image : ${item.images}"
+                        th:src="${image.imageUrl}"
+                        class="rounded border"
+                        style="
+                            width: 100px;
+                            height: 100px;
+                            object-fit: cover;
+                        ">
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="col-md-5">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+
+                <img
+                        th:if="${item.user.avatarUrl != null}"
+                        th:src="${item.user.avatarUrl}"
+                        class="rounded-circle"
+                        style="
+                            width: 60px;
+                            height: 60px;
+                            object-fit: cover;
+                        ">
+
+                <div>
+
+                    <h6
+                            class="mb-0"
+                            th:text="${item.user.account.username}">
+                    </h6>
+
+                    <small class="text-muted">
+                        Seller
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- TITLE -->
+
+            <h2
+                    class="fw-bold mb-3"
+                    th:text="${item.title}">
+            </h2>
+
+            <!-- PRICE -->
+
+            <h3
+                    class="mb-4"
+                    th:text="${item.price + ' zł'}">
+            </h3>
+
+            <!-- CONDITION -->
+
+            <div class="mb-3">
+
+                <span class="badge text-bg-dark"
+                      th:text="${item.itemCondition}">
+                </span>
+
+            </div>
+
+            <!-- CATEGORY -->
+
+            <div class="mb-4">
+
+                <span
+                        class="text-muted"
+                        th:text="${item.category.name}">
+                </span>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="mb-5">
+
+                <h5 class="mb-3">
+                    Description
+                </h5>
+
+                <p
+                        style="white-space: pre-line;"
+                        th:text="${item.description}">
+                </p>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button class="btn btn-dark btn-lg w-100">
+
+                Buy now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</html>

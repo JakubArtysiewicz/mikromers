@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Optional;
+
 public interface UserRepository extends JpaRepository<User, Long> {
 
   @Query(
@@ -27,4 +29,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
       @Param("surname") String surname,
       @Param("username") String username,
       Pageable pagable);
+
+  Optional<User> findByAccountUsername(String username);
 }

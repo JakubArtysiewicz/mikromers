@@ -18,6 +18,11 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @Column(length = 1000)
+  private String bio;
+
+  private String avatarUrl;
+
   @JoinColumn(name = "account_id")
   @OneToOne
   private Account account;

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            User items
+        </h2>
+
+        <a
+                th:href="@{/items/create}"
+                class="btn btn-dark">
+
+            Add item
+
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div
+                class="col-md-3"
+                th:each="item : ${items}">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <img
+                        th:if="${item.mainImageUrl != null}"
+                        th:src="${item.mainImageUrl}"
+                        class="card-img-top"
+                        style="height: 250px; object-fit: cover;">
+
+                <div class="card-body">
+
+                    <h5
+                            class="card-title"
+                            th:href="@{/items/{id}(id=${item.id})}"
+                            th:text="${item.title}">
+                    </h5>
+
+                    <p
+                            class="text-muted small"
+                            th:text="${item.itemCondition}">
+                    </p>
+
+                    <h6
+                            th:text="${item.price + ' zł'}">
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</html>

@@ -37,6 +37,7 @@
 
         <a class="navbar-brand"
            sec:authorize="isAuthenticated()"
+           th:href="@{/me/items}"
            th:text="${#authentication.name}">
         </a>
     </div>

@@ -35,4 +35,13 @@ public class Item {
   private List<ItemImage> images = new ArrayList<>();
 
   @ManyToOne private Category category;
+
+  public String getMainImageUrl(){
+      return images.stream()
+              .filter(ItemImage::isMainImage)
+              .map(ItemImage::getImageUrl)
+              .findFirst()
+              .orElse(null);
+  }
+
 }
