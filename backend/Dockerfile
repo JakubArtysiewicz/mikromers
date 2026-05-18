@@ -3,7 +3,7 @@ FROM gradle:8.7-jdk21 AS build
 WORKDIR /mikromers
 
 # kopiuj cały projekt
-COPY . .
+COPY .. .
 
 # prawa do gradlew
 RUN chmod +x gradlew

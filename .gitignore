@@ -12,7 +12,7 @@
 .mtj.tmp/
 
 # Package Files #
-.env
+backend/.env
 
 *.jar
 *.war
