@@ -12,65 +12,50 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Locale;
-
 @Controller
 public class AuthController {
-    private final UserService userService;
-    private final AccountRepository accountRepository;
+  private final UserService userService;
+  private final AccountRepository accountRepository;
 
-    public AuthController(UserService userService, AccountRepository accountRepository) {
-        this.userService = userService;
-        this.accountRepository = accountRepository;
+  public AuthController(UserService userService, AccountRepository accountRepository) {
+    this.userService = userService;
+    this.accountRepository = accountRepository;
+  }
+
+  @GetMapping("/login")
+  public String login() {
+    return "login";
+  }
+
+  @GetMapping("/register")
+  public String registerPage(Model model) {
+    model.addAttribute("request", new CreateUserRequest());
+    return "register";
+  }
+
+  @PostMapping("/register")
+  public String register(
+      @Valid @ModelAttribute("request") CreateUserRequest request,
+      BindingResult result,
+      RedirectAttributes redirectAttributes) {
+
+    if (accountRepository.existsByUsername(request.getUsername())) {
+      result.rejectValue("username", "username.exists", "Username already exists");
     }
 
-
-    @GetMapping("/login")
-    public String login() {
-        return "login";
+    if (accountRepository.existsByEmail(request.getEmail())) {
+      result.rejectValue("email", "email.exists", "Email already exists");
     }
 
-    @GetMapping("/register")
-    public String registerPage(Model model) {
-        model.addAttribute("request", new CreateUserRequest());
-        return "register";
+    if (result.hasErrors()) {
+      return "register";
     }
 
-    @PostMapping("/register")
-    public String register(
-            @Valid @ModelAttribute("request") CreateUserRequest request,
-            BindingResult result,
-            RedirectAttributes redirectAttributes
-    ) {
+    userService.createUser(request);
 
-        if (accountRepository.existsByUsername(request.getUsername())){
-            result.rejectValue(
-                    "username",
-                    "username.exists",
-                    "Username already exists"
-            );
-        }
+    redirectAttributes.addFlashAttribute(
+        "success", "Account created successfully. You can log in now.");
 
-        if (accountRepository.existsByEmail(request.getEmail())){
-            result.rejectValue(
-                    "email",
-                    "email.exists",
-                    "Email already exists"
-            );
-        }
-
-        if (result.hasErrors()) {
-            return "register";
-        }
-
-        userService.createUser(request);
-
-        redirectAttributes.addFlashAttribute(
-                "success",
-                "Account created successfully. You can log in now."
-        );
-
-        return "redirect:/login";
-    }
-
+    return "redirect:/login";
+  }
 }

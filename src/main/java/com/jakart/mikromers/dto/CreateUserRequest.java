@@ -1,4 +1,5 @@
 package com.jakart.mikromers.dto;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -14,24 +15,20 @@ import lombok.Setter;
 @AllArgsConstructor
 public class CreateUserRequest {
 
-    @NotBlank
-    @Size(min = 8, message = "Password too short")
-    @Pattern(
-            regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$",
-            message = "Password must contain lower, upper case and number"
-    )
-    private String password;
+  @NotBlank
+  @Size(min = 8, message = "Password too short")
+  @Pattern(
+      regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$",
+      message = "Password must contain lower, upper case and number")
+  private String password;
 
-    @NotBlank
-    private String name;
+  @NotBlank private String name;
 
-    @NotBlank
-    private String surname;
+  @NotBlank private String surname;
 
-    @NotBlank
-    private String username;
+  @NotBlank private String username;
 
-    @NotBlank
-    @Email(message = "Invalid email")
-    private String email;
+  @NotBlank
+  @Email(message = "Invalid email")
+  private String email;
 }
