@@ -14,6 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -56,17 +59,38 @@ public class ItemController {
         return "item";
     }
 
-    @GetMapping("/user/{id}")
-    public String userProfile(
-            @PathVariable Long id,
-            Model model
-    ) {
-        User user = userRepository.findById(id)
-                .orElseThrow();
-        List<Item> items = itemRepository.findByUserId(id);
-        model.addAttribute("user", user);
-        return "user-profile";
-    }
+//    @GetMapping("/user/{id}")
+//    public String userProfile(
+//            @PathVariable Long id,
+//            Model model
+//    ) {
+//        User user = userRepository.findById(id)
+//                .orElseThrow();
+//        List<Item> items = itemRepository.findByUserId(id);
+//        model.addAttribute("user", user);
+//        return "user-profile";
+//    }
+
+//    @GetMapping("/user/{id}")
+//    public String userProfile(
+//            @PathVariable Long id,
+//            @RequestParam(defaultValue = "0") int page,
+//            Model model
+//    ) {
+//
+//        User user = userRepository.findById(id)
+//                .orElseThrow();
+//
+//        Pageable pageable = PageRequest.of(page, 10);
+//
+//        Page<Item> itemsPage = itemRepository.findByUserId(id, pageable);
+//
+//        model.addAttribute("user", user);
+//        model.addAttribute("itemsPage", itemsPage);
+//
+//        return "user-details";
+//    }
+
 
     @GetMapping("/items/create")
     public String createPage(Model model) {
