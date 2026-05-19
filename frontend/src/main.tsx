@@ -1,18 +1,25 @@
-import { useEffect, useState } from "react";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import './styles/index.css'
+import Login from './pages/Login.tsx'
+import MainLayout from "./layouts/MainLayout.tsx";
+import Dashboard from "./pages/Dashbord.tsx";
+import Users from "./pages/Users.tsx";
 
-export default function Main() {
-    const [main, setMain] = useState("");
+createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+        <BrowserRouter>
+            <Routes>
 
-    useEffect(() => {
-        fetch("/api/main")
-            .then(res => res.text())
-            .then(data => setMain(data));
-    }, []);
+                <Route path="/main" element={<MainLayout />}>
+                    <Route path="dashboard" element={<Dashboard />} />
+                    <Route path="users" element={<Users />} />
+                </Route>
 
-    return (
-        <div>
-            <h1>Frontend React</h1>
-            <p>Backend says: {main}</p>
-        </div>
-    );
-}
+                <Route path="/login" element={<Login />} />
+                <Route path="/" element={<Navigate to="/main" replace />} />
+            </Routes>
+        </BrowserRouter>
+    </StrictMode>
+)

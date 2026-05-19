@@ -27,7 +27,7 @@ export default function MainLayout() {
                 </nav>
             </aside>
 
-            {/* Main content */}
+            {/* MainView content */}
             <div className="flex flex-1 flex-col">
 
                 {/* Navbar */}
