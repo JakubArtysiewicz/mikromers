@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -23,12 +24,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
         AND
             LOWER(u.account.username) LIKE LOWER(CONCAT('%', :username, '%'))
         """)
-  Page<User> searchUsers(
+  List<User> searchUsers(
       @Param("id") Long id,
       @Param("name") String name,
       @Param("surname") String surname,
-      @Param("username") String username,
-      Pageable pagable);
-  
+      @Param("username") String username
+
+//      Pageable pagable
+  );
+
   Optional<User> findByAccountUsername(String username);
 }
