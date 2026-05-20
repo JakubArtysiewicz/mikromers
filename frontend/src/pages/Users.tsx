@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import UserCard from "../components/UserCard";
+import SearchInput from "../components/SearchInput";
 
 type Category = {
     id: number;
@@ -38,6 +39,8 @@ export default function Users() {
 
     const [users, setUsers] = useState<User[]>([]);
 
+    const [search, setSearch] = useState("");
+
     const [page, setPage] = useState(0);
 
     const [totalPages, setTotalPages] = useState(0);
@@ -47,8 +50,14 @@ export default function Users() {
     useEffect(() => {
 
         setLoading(true);
-
-        fetch(`/api/users?page=${page}&size=5`)
+        fetch(
+            `/api/users?page=${page}&size=5&name=${search}`,{
+                headers: {
+                    Authorization:
+                        `Bearer ${localStorage.getItem("token")}`
+                }
+            }
+        )
             .then(res => res.json())
             .then((data: UsersResponse) => {
 
@@ -62,12 +71,22 @@ export default function Users() {
                 setLoading(false);
             });
 
-    }, [page]);
+    }, [page, search]);
 
     return (
         <div>
 
             <h1>Users</h1>
+
+            <SearchInput
+                value={search}
+                onChange={(value) => {
+                    setSearch(value);
+
+                    setPage(0);
+                }}
+                placeholder="Search users..."
+            />
 
             {loading && <p>Loading...</p>}
 

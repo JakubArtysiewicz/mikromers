@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 type UserProps = {
     user: {
         id: number;
@@ -10,18 +12,33 @@ type UserProps = {
 export default function UserCard({ user }: UserProps) {
 
     return (
-        <div
+
+        <Link
+            to={`/main/users/${user.id}`}
             style={{
-                border: "1px solid #ccc",
-                padding: "12px",
-                marginBottom: "12px",
-                borderRadius: "8px",
+                textDecoration: "none",
+                color: "inherit"
             }}
         >
-            <h2>
-                {user.username}
-            </h2>
 
-        </div>
+            <div
+                style={{
+                    border: "1px solid #ccc",
+                    padding: "12px",
+                    marginBottom: "12px",
+                    borderRadius: "8px",
+                    cursor: "pointer"
+                }}
+            >
+                <h2>
+                    {user.name} {user.surname}
+                </h2>
+
+                <p>
+                    @{user.username}
+                </p>
+            </div>
+
+        </Link>
     );
 }

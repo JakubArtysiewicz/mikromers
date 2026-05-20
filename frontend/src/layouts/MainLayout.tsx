@@ -1,4 +1,6 @@
 import { Outlet, Link } from "react-router-dom";
+import LogoutButton from "../components/LogoutButton.tsx";
+import LoginButton from "../components/LoginButton.tsx";
 
 export default function MainLayout() {
     return (
@@ -13,6 +15,9 @@ export default function MainLayout() {
                         MyApp
                     </Link>
                 </h1>
+
+                <LoginButton />
+                <LogoutButton />
 
                 <nav className="flex flex-col gap-2">
                     <Link

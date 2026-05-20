@@ -1,26 +1,20 @@
 package com.jakart.mikromers.controller;
 
 import com.jakart.mikromers.dto.UserDto;
-import com.jakart.mikromers.mapper.UserMapper;
-import com.jakart.mikromers.repository.UserRepository;
+import com.jakart.mikromers.service.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public UserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
     @GetMapping
@@ -32,12 +26,21 @@ public class UserController {
             @PageableDefault(size = 50)
             Pageable pageable
     ){
-        return userRepository.searchUsers(
+        return userService.getUsers(
                 id,
                 name,
                 surname,
                 username,
                 pageable
-        ).map(UserMapper::toDto);
+        );
+    }
+
+    @GetMapping("/{id}")
+    public UserDto getUserById(
+            @PathVariable Long id
+    ) {
+        return userService.getUserById(
+                id
+        );
     }
 }
