@@ -7,11 +7,9 @@ import MainLayout from "./layouts/MainLayout.tsx";
 import Dashboard from "./pages/Dashbord.tsx";
 import Users from "./pages/Users.tsx";
 import UserDetails from "./pages/UserDetails.tsx";
-import {AuthProvider} from "./context/AuthContext.tsx";
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <AuthProvider>
             <BrowserRouter>
                 <Routes>
                     <Route path="/main" element={<MainLayout />}>
@@ -23,6 +21,5 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="/" element={<Navigate to="/main" replace />} />
                 </Routes>
             </BrowserRouter>
-        </AuthProvider>
     </StrictMode>
 )
