@@ -1,8 +1,6 @@
 package com.jakart.mikromers.mapper;
 
 import com.jakart.mikromers.dto.UserDto;
-import com.jakart.mikromers.dto.UserItemsDto;
-import com.jakart.mikromers.model.ItemImage;
 import com.jakart.mikromers.model.User;
 
 public class UserMapper {
@@ -13,15 +11,7 @@ public class UserMapper {
                 user.getAccount().getSurname(),
                 user.getAccount().getUsername(),
                 user.getItems().stream().map(
-                        item -> new UserItemsDto(
-                                item.getId(),
-                                item.getTitle(),
-                                item.getDescription(),
-                                item.getPrice(),
-                                item.getImages().stream().map(ItemImage::getImageUrl).toList(),
-                                item.getItemCondition(),
-                                CategoryMapper.toDto(item.getCategory())
-                        )
+                        UserItemMapper::toDto
                 ).toList()
         );
     }

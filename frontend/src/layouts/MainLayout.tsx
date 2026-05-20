@@ -33,6 +33,10 @@ export default function MainLayout() {
                     <NavLink to="/main/users" className={linkClass}>
                         Users
                     </NavLink>
+
+                    <NavLink to="/items" className={linkClass}>
+                        Items
+                    </NavLink>
                 </nav>
             </aside>
 

@@ -7,6 +7,8 @@ import MainLayout from "./layouts/MainLayout.tsx";
 import Dashboard from "./pages/Dashbord.tsx";
 import Users from "./pages/Users.tsx";
 import UserDetails from "./pages/UserDetails.tsx";
+import ItemsPage from "./pages/ItemsPage.tsx";
+
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -17,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
                         <Route path="users" element={<Users />} />
                         <Route path="users/:id" element={<UserDetails />} />
                     </Route>
+                    <Route path="/items" element={<ItemsPage/>} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/" element={<Navigate to="/main" replace />} />
                 </Routes>
