@@ -6,11 +6,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/main")
 @RequiredArgsConstructor
 public class MainController {
 
-  @GetMapping("/main")
+  @GetMapping
   public String main() {
     return "main";
   }

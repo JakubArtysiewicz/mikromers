@@ -25,4 +25,9 @@ public class ItemController {
       Pageable pageable) {
     return itemService.getItems(id, title, price, itemCondition, categoryId, pageable);
   }
+
+  @GetMapping("/{id}")
+  public UserItemsDto getItemById(@PathVariable("id") Long id) {
+    return itemService.geItemsById(id);
+  }
 }

@@ -3,6 +3,7 @@ package com.jakart.mikromers.service;
 import com.cloudinary.Cloudinary;
 import com.jakart.mikromers.dto.UserItemsDto;
 import com.jakart.mikromers.mapper.UserItemMapper;
+import com.jakart.mikromers.model.Item;
 import com.jakart.mikromers.model.types.ItemCondition;
 import com.jakart.mikromers.repository.ItemRepository;
 import com.jakart.mikromers.specification.ItemSpecification;
@@ -28,6 +29,12 @@ public class ItemService {
     return itemRepository
         .findAll(ItemSpecification.filter(id, title, price, itemCondition, categoryId), pageable)
         .map(UserItemMapper::toDto);
+  }
+
+  public UserItemsDto geItemsById(Long id) {
+    Item item =
+        itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found"));
+    return UserItemMapper.toDto(item);
   }
   //    public String upload(MultipartFile file) {
   //        try {
