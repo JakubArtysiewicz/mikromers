@@ -12,12 +12,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ItemService {
 
   private final Cloudinary cloudinary;
   private final ItemRepository itemRepository;
+  private final CategoryService categoryService;
 
   public Page<UserItemsDto> getItems(
       Long id,
@@ -26,8 +29,17 @@ public class ItemService {
       ItemCondition itemCondition,
       Long categoryId,
       Pageable pageable) {
+
+      List<Long> categoryIds = null;
+      if (categoryId != null) {
+          categoryIds =
+                  categoryService.getAllCategoryIds(
+                          categoryId
+                  );
+      }
+
     return itemRepository
-        .findAll(ItemSpecification.filter(id, title, price, itemCondition, categoryId), pageable)
+        .findAll(ItemSpecification.filter(id, title, price, itemCondition, categoryIds), pageable)
         .map(UserItemMapper::toDto);
   }
 
