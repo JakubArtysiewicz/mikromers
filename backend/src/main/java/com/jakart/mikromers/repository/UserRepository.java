@@ -24,13 +24,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
         AND
             LOWER(u.account.username) LIKE LOWER(CONCAT('%', :username, '%'))
         """)
-  List<User> searchUsers(
+  Page<User> searchUsers(
       @Param("id") Long id,
       @Param("name") String name,
       @Param("surname") String surname,
-      @Param("username") String username
-
-//      Pageable pagable
+      @Param("username") String username,
+      Pageable pagable
   );
 
   Optional<User> findByAccountUsername(String username);

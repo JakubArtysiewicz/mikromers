@@ -1,16 +1,9 @@
 type UserProps = {
     user: {
         id: number;
-        bio: string;
-        avatarUrl: string | null;
-
-        account: {
-            name: string;
-            surname: string;
-            username: string;
-            email: string;
-            role: string;
-        };
+        name: string;
+        surname: string;
+        username: string;
     };
 };
 
@@ -26,24 +19,9 @@ export default function UserCard({ user }: UserProps) {
             }}
         >
             <h2>
-                {user.account.name} {user.account.surname}
+                {user.username}
             </h2>
 
-            <p>
-                Username: {user.account.username}
-            </p>
-
-            <p>
-                Email: {user.account.email}
-            </p>
-
-            <p>
-                Role: {user.account.role}
-            </p>
-
-            <p>
-                Bio: {user.bio}
-            </p>
         </div>
     );
 }
