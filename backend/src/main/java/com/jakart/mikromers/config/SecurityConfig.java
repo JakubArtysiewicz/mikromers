@@ -18,72 +18,52 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final CustomUserDetailsService
-            customUserDetailsService;
+  private final CustomUserDetailsService customUserDetailsService;
 
-    private final JwtAuthFilter jwtAuthFilter;
+  private final JwtAuthFilter jwtAuthFilter;
 
+  public SecurityConfig(
+      CustomUserDetailsService customUserDetailsService, JwtAuthFilter jwtAuthFilter) {
+    this.customUserDetailsService = customUserDetailsService;
+    this.jwtAuthFilter = jwtAuthFilter;
+  }
 
-    public SecurityConfig(
-            CustomUserDetailsService
-                    customUserDetailsService, JwtAuthFilter jwtAuthFilter
-    ) {
-        this.customUserDetailsService =
-                customUserDetailsService;
-        this.jwtAuthFilter = jwtAuthFilter;
-    }
+  @Bean
+  public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+  }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+  @Bean
+  public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
+      throws Exception {
 
-    @Bean
-    public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config
-    ) throws Exception {
+    return config.getAuthenticationManager();
+  }
 
-        return config.getAuthenticationManager();
-    }
+  @Bean
+  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http
-    ) throws Exception {
+    http.csrf(csrf -> csrf.disable())
+        .userDetailsService(customUserDetailsService)
 
-        http
-                .csrf(csrf -> csrf.disable())
+        //                .authorizeHttpRequests(auth -> auth
+        //
+        //                        .requestMatchers(
+        //                                "/api/auth/**"
+        //                        ).permitAll()
+        //
+        //                        .anyRequest()
+        //                        .authenticated()
+        //                )
 
-                .userDetailsService(
-                        customUserDetailsService
-                )
+        .sessionManagement(
+            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
 
-//                .authorizeHttpRequests(auth -> auth
-//
-//                        .requestMatchers(
-//                                "/api/auth/**"
-//                        ).permitAll()
-//
-//                        .anyRequest()
-//                        .authenticated()
-//                )
+        //                ENABLED SPRING SECURITY
 
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
-                )
-                .addFilterBefore(
-                        jwtAuthFilter,
-                        UsernamePasswordAuthenticationFilter.class
-                )
+        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
 
-//                ENABLED SPRING SECURITY
-
-                .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()
-                );
-
-        return http.build();
-    }
+    return http.build();
+  }
 }

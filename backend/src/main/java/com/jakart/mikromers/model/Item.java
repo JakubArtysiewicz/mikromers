@@ -36,12 +36,11 @@ public class Item {
 
   @ManyToOne private Category category;
 
-  public String getMainImageUrl(){
-      return images.stream()
-              .filter(ItemImage::isMainImage)
-              .map(ItemImage::getImageUrl)
-              .findFirst()
-              .orElse(null);
+  public String getMainImageUrl() {
+    return images.stream()
+        .filter(ItemImage::isMainImage)
+        .map(ItemImage::getImageUrl)
+        .findFirst()
+        .orElse(null);
   }
-
 }

@@ -8,35 +8,26 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CustomUserDetailsService
-        implements UserDetailsService {
+public class CustomUserDetailsService implements UserDetailsService {
 
-    private final UserRepository userRepository;
+  private final UserRepository userRepository;
 
-    public CustomUserDetailsService(
-            UserRepository userRepository
-    ) {
-        this.userRepository = userRepository;
-    }
+  public CustomUserDetailsService(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
 
-    @Override
-    public UserDetails loadUserByUsername(
-            String username
-    ) throws UsernameNotFoundException {
+  @Override
+  public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        User user = userRepository
-                .findByAccountUsername(username)
-                .orElseThrow(() ->
-                        new UsernameNotFoundException(
-                                "User not found"
-                        )
-                );
+    User user =
+        userRepository
+            .findByAccountUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        return org.springframework.security.core.userdetails.User
-                .builder()
-                .username(user.getAccount().getUsername())
-                .password(user.getAccount().getPassword())
-                .roles(user.getAccount().getRole().name())
-                .build();
-    }
+    return org.springframework.security.core.userdetails.User.builder()
+        .username(user.getAccount().getUsername())
+        .password(user.getAccount().getPassword())
+        .roles(user.getAccount().getRole().name())
+        .build();
+  }
 }

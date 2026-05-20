@@ -11,36 +11,24 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/users")
 public class UserController {
 
-    private final UserService userService;
+  private final UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
+  public UserController(UserService userService) {
+    this.userService = userService;
+  }
 
-    @GetMapping
-    public Page<UserDto> getUsers(
-            @RequestParam(required = false) Long id,
-            @RequestParam(defaultValue = "") String name,
-            @RequestParam(defaultValue = "") String surname,
-            @RequestParam(defaultValue = "") String username,
-            @PageableDefault(size = 50)
-            Pageable pageable
-    ){
-        return userService.getUsers(
-                id,
-                name,
-                surname,
-                username,
-                pageable
-        );
-    }
+  @GetMapping
+  public Page<UserDto> getUsers(
+      @RequestParam(required = false) Long id,
+      @RequestParam(defaultValue = "") String name,
+      @RequestParam(defaultValue = "") String surname,
+      @RequestParam(defaultValue = "") String username,
+      @PageableDefault(size = 50) Pageable pageable) {
+    return userService.getUsers(id, name, surname, username, pageable);
+  }
 
-    @GetMapping("/{id}")
-    public UserDto getUserById(
-            @PathVariable Long id
-    ) {
-        return userService.getUserById(
-                id
-        );
-    }
+  @GetMapping("/{id}")
+  public UserDto getUserById(@PathVariable Long id) {
+    return userService.getUserById(id);
+  }
 }

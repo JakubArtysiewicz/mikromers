@@ -13,24 +13,16 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ItemController {
 
-    private final ItemService itemService;
+  private final ItemService itemService;
 
-    @GetMapping
-    public Page<UserItemsDto> getItems(
-            @RequestParam(required = false) Long id,
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) Double price,
-            @RequestParam(required = false) ItemCondition itemCondition,
-            @RequestParam(required = false) Long categoryId,
-            Pageable pageable
-    ) {
-        return itemService.getItems(
-                id,
-                title,
-                price,
-                itemCondition,
-                categoryId,
-                pageable
-        );
-    }
+  @GetMapping
+  public Page<UserItemsDto> getItems(
+      @RequestParam(required = false) Long id,
+      @RequestParam(required = false) String title,
+      @RequestParam(required = false) Double price,
+      @RequestParam(required = false) ItemCondition itemCondition,
+      @RequestParam(required = false) Long categoryId,
+      Pageable pageable) {
+    return itemService.getItems(id, title, price, itemCondition, categoryId, pageable);
+  }
 }

@@ -10,42 +10,34 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
 public class ItemService {
 
-    private final Cloudinary cloudinary;
-    private final ItemRepository itemRepository;
+  private final Cloudinary cloudinary;
+  private final ItemRepository itemRepository;
 
-    public Page<UserItemsDto> getItems(
-            Long id,
-            String title,
-            Double price,
-            ItemCondition itemCondition,
-            Long categoryId,
-            Pageable pageable
-    ) {
-        return itemRepository.findAll(
-                ItemSpecification.filter(
-                        id,
-                        title,
-                        price,
-                        itemCondition,
-                        categoryId
-                ),
-                pageable
-        ).map(UserItemMapper::toDto);
-    }
-//    public String upload(MultipartFile file) {
-//        try {
-//            Map result =
-//                    cloudinary.uploader().upload(file.getBytes(), ObjectUtils.asMap("folder", "items"));
-//
-//            return result.get("secure_url").toString();
-//        } catch (IOException e) {
-//            throw new RuntimeException("Image upload failed");
-//        }
-//    }
+  public Page<UserItemsDto> getItems(
+      Long id,
+      String title,
+      Double price,
+      ItemCondition itemCondition,
+      Long categoryId,
+      Pageable pageable) {
+    return itemRepository
+        .findAll(ItemSpecification.filter(id, title, price, itemCondition, categoryId), pageable)
+        .map(UserItemMapper::toDto);
+  }
+  //    public String upload(MultipartFile file) {
+  //        try {
+  //            Map result =
+  //                    cloudinary.uploader().upload(file.getBytes(), ObjectUtils.asMap("folder",
+  // "items"));
+  //
+  //            return result.get("secure_url").toString();
+  //        } catch (IOException e) {
+  //            throw new RuntimeException("Image upload failed");
+  //        }
+  //    }
 }

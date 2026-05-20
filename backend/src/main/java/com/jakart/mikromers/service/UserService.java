@@ -13,36 +13,19 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserService {
 
-    private final UserRepository userRepository;
+  private final UserRepository userRepository;
 
+  public Page<UserDto> getUsers(
+      Long id, String name, String surname, String username, Pageable pageable) {
 
-    public Page<UserDto> getUsers(
-            Long id,
-            String name,
-            String surname,
-            String username,
-            Pageable pageable
-    ) {
+    return userRepository.searchUsers(id, name, surname, username, pageable).map(UserMapper::toDto);
+  }
 
-        return userRepository.searchUsers(
-                id,
-                name,
-                surname,
-                username,
-                pageable
-        ).map(UserMapper::toDto);
-    }
+  public UserDto getUserById(Long id) {
 
-    public UserDto getUserById(Long id) {
+    User user =
+        userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
 
-        User user = userRepository
-                .findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "User not found"
-                        )
-                );
-
-        return UserMapper.toDto(user);
-    }
+    return UserMapper.toDto(user);
+  }
 }

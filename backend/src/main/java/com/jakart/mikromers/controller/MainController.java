@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MainController {
 
-    @GetMapping("/main")
-    public String main() {
-        return "main";
-    }
+  @GetMapping("/main")
+  public String main() {
+    return "main";
+  }
 }
