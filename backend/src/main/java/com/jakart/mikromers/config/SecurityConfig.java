@@ -58,15 +58,15 @@ public class SecurityConfig {
                         customUserDetailsService
                 )
 
-                .authorizeHttpRequests(auth -> auth
-
-                        .requestMatchers(
-                                "/api/auth/**"
-                        ).permitAll()
-
-                        .anyRequest()
-                        .authenticated()
-                )
+//                .authorizeHttpRequests(auth -> auth
+//
+//                        .requestMatchers(
+//                                "/api/auth/**"
+//                        ).permitAll()
+//
+//                        .anyRequest()
+//                        .authenticated()
+//                )
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(

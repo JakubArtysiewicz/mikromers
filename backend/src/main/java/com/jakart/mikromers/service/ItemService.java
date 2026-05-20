@@ -1,16 +1,11 @@
 package com.jakart.mikromers.service;
 
 import com.cloudinary.Cloudinary;
-import com.cloudinary.utils.ObjectUtils;
-
-import java.io.IOException;
-import java.util.Map;
-
-import com.jakart.mikromers.dto.CategoryDto;
 import com.jakart.mikromers.dto.UserItemsDto;
 import com.jakart.mikromers.mapper.UserItemMapper;
 import com.jakart.mikromers.model.types.ItemCondition;
 import com.jakart.mikromers.repository.ItemRepository;
+import com.jakart.mikromers.specification.ItemSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,12 +27,14 @@ public class ItemService {
             Long categoryId,
             Pageable pageable
     ) {
-        return itemRepository.searchItems(
-                id,
-                title,
-                price,
-                itemCondition,
-                categoryId,
+        return itemRepository.findAll(
+                ItemSpecification.filter(
+                        id,
+                        title,
+                        price,
+                        itemCondition,
+                        categoryId
+                ),
                 pageable
         ).map(UserItemMapper::toDto);
     }
