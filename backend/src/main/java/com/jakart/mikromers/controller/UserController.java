@@ -1,6 +1,7 @@
 package com.jakart.mikromers.controller;
 
 import com.jakart.mikromers.dto.UserDto;
+import com.jakart.mikromers.dto.UserSimplifiedDto;
 import com.jakart.mikromers.service.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,7 +19,7 @@ public class UserController {
   }
 
   @GetMapping
-  public Page<UserDto> getUsers(
+  public Page<UserSimplifiedDto> getUsers(
       @RequestParam(required = false) Long id,
       @RequestParam(defaultValue = "") String name,
       @RequestParam(defaultValue = "") String surname,
