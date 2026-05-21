@@ -17,6 +17,7 @@ public class UserItemMapper {
             ? List.of()
             : item.getImages().stream().map(ItemImage::getImageUrl).toList(),
         item.getItemCondition(),
+        item.getGender(),
         item.getCategory() == null ? null : CategoryMapper.toDto(item.getCategory()));
   }
 }

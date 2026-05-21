@@ -1,12 +1,17 @@
 package com.jakart.mikromers.controller;
 
+import com.jakart.mikromers.dto.CategoryBreadcrumbDto;
 import com.jakart.mikromers.dto.UserItemsDto;
+import com.jakart.mikromers.model.types.Gender;
 import com.jakart.mikromers.model.types.ItemCondition;
+import com.jakart.mikromers.service.CategoryService;
 import com.jakart.mikromers.service.ItemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/items")
@@ -14,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 public class ItemController {
 
   private final ItemService itemService;
+  private final CategoryService categoryService;
 
   @GetMapping
   public Page<UserItemsDto> getItems(
@@ -21,13 +27,21 @@ public class ItemController {
       @RequestParam(required = false) String title,
       @RequestParam(required = false) Double price,
       @RequestParam(required = false) ItemCondition itemCondition,
+      @RequestParam(required = false) Gender gender,
       @RequestParam(required = false) Long categoryId,
       Pageable pageable) {
-    return itemService.getItems(id, title, price, itemCondition, categoryId, pageable);
+    return itemService.getItems(id, title, price, itemCondition, gender, categoryId, pageable);
   }
 
   @GetMapping("/{id}")
-  public UserItemsDto getItemById(@PathVariable("id") Long id) {
+  public UserItemsDto getItemByIdSearch(@PathVariable("id") Long id) {
     return itemService.geItemsById(id);
   }
+
+  @GetMapping("{id}/breadcrumb")
+  public List<CategoryBreadcrumbDto> getItemBreadcrumbById(@PathVariable("id") Long id){
+      Gender gender = itemService.geItemsById(id).gender();
+      return categoryService.getBreadcrumbs(id,gender);
+  }
+
 }

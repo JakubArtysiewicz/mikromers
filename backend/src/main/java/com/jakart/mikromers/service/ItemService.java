@@ -4,6 +4,7 @@ import com.cloudinary.Cloudinary;
 import com.jakart.mikromers.dto.UserItemsDto;
 import com.jakart.mikromers.mapper.UserItemMapper;
 import com.jakart.mikromers.model.Item;
+import com.jakart.mikromers.model.types.Gender;
 import com.jakart.mikromers.model.types.ItemCondition;
 import com.jakart.mikromers.repository.ItemRepository;
 import com.jakart.mikromers.specification.ItemSpecification;
@@ -27,6 +28,7 @@ public class ItemService {
       String title,
       Double price,
       ItemCondition itemCondition,
+      Gender gender,
       Long categoryId,
       Pageable pageable) {
 
@@ -39,7 +41,7 @@ public class ItemService {
       }
 
     return itemRepository
-        .findAll(ItemSpecification.filter(id, title, price, itemCondition, categoryIds), pageable)
+        .findAll(ItemSpecification.filter(id, title, price, itemCondition, gender,categoryIds), pageable)
         .map(UserItemMapper::toDto);
   }
 
