@@ -7,7 +7,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 // import UsersPage from "./pages/UsersPage.tsx";
 // import UserDetailsPage from "./pages/UserDetailsPage.tsx";
 // import ItemsPage from "./pages/ItemsPage.tsx";
-import TestPage from "./pages/TestPage.tsx";
+import {TestPage} from "./pages/TestPage.tsx";
 import "./styles/index.css"
 
 

@@ -1,109 +1,35 @@
-import { useEffect, useState } from "react";
-import UserCard from "../components/UserCard";
-import SearchInput from "../components/SearchInput";
-import Pagination from "../components/Pagination.tsx";
-
-type Category = {
-    id: number;
-    name: string;
-    parentId: number | null;
-    childrenId: number[];
-};
-
-type Item = {
-    id: number;
-    title: string;
-    description: string;
-    price: number;
-    imagesUrl: string[];
-    itemCondition: string;
-    category: Category;
-};
-
-type User = {
-    id: number;
-    name: string;
-    surname: string;
-    username: string;
-    items: Item[];
-};
-
-type UsersResponse = {
-    content: User[];
-    totalPages: number;
-    totalElements: number;
-    number: number;
-    size: number;
-};
-
+// type Category = {
+//     id: number;
+//     name: string;
+//     parentId: number | null;
+//     childrenId: number[];
+// };
+//
+// type Item = {
+//     id: number;
+//     title: string;
+//     description: string;
+//     price: number;
+//     imagesUrl: string[];
+//     itemCondition: string;
+//     category: Category;
+// };
+//
+// type User = {
+//     id: number;
+//     name: string;
+//     surname: string;
+//     username: string;
+//     items: Item[];
+// };
+//
+// type UsersResponse = {
+//     content: User[];
+//     totalPages: number;
+//     totalElements: number;
+//     number: number;
+//     size: number;
+// };
 export default function UsersPage() {
-
-    const [users, setUsers] = useState<User[]>([]);
-
-    const [search, setSearch] = useState("");
-
-    const [page, setPage] = useState(0);
-
-    const [totalPages, setTotalPages] = useState(0);
-
-    const [loading, setLoading] = useState(false);
-
-    useEffect(() => {
-
-        setLoading(true);
-        fetch(
-            `/api/users?page=${page}&size=5&name=${search}`,{
-                headers: {
-                    Authorization:
-                        `Bearer ${localStorage.getItem("token")}`
-                }
-            }
-        )
-            .then(res => res.json())
-            .then((data: UsersResponse) => {
-
-                console.log(data);
-
-                setUsers(data.content);
-
-                setTotalPages(data.totalPages);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
-
-    }, [page, search]);
-
-    return (
-        <div>
-
-            <h1>Users</h1>
-
-            <SearchInput
-                value={search}
-                onChange={(value) => {
-                    setSearch(value);
-
-                    setPage(0);
-                }}
-                placeholder="Search users..."
-            />
-
-            {loading && <p>Loading...</p>}
-
-            {!loading && users.map(user => (
-                <UserCard
-                    key={user.id}
-                    user={user}
-                />
-            ))}
-
-            <Pagination
-                page={page}
-                totalPages={totalPages}
-                onPageChange={setPage}
-            />
-
-        </div>
-    );
-}
+    return "UsersPage";
+};
