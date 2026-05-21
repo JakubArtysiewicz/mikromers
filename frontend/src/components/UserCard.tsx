@@ -10,35 +10,48 @@ type UserProps = {
 };
 
 export default function UserCard({ user }: UserProps) {
-
     return (
-
         <Link
             to={`/main/users/${user.id}`}
-            style={{
-                textDecoration: "none",
-                color: "inherit"
-            }}
+            className="block"
         >
-
             <div
-                style={{
-                    border: "1px solid #ccc",
-                    padding: "12px",
-                    marginBottom: "12px",
-                    borderRadius: "8px",
-                    cursor: "pointer"
-                }}
+                className="
+                    mb-4
+                    rounded-2xl
+                    border
+                    border-gray-200
+                    bg-white
+                    p-5
+                    shadow-sm
+                    transition-all
+                    duration-200
+                    hover:-translate-y-1
+                    hover:border-black
+                    hover:shadow-lg
+                    active:scale-[0.99]
+                "
             >
-                <h2>
+                <h2
+                    className="
+                        text-lg
+                        font-semibold
+                        text-gray-900
+                    "
+                >
                     {user.name} {user.surname}
                 </h2>
 
-                <p>
+                <p
+                    className="
+                        mt-1
+                        text-sm
+                        text-gray-500
+                    "
+                >
                     @{user.username}
                 </p>
             </div>
-
         </Link>
     );
 }

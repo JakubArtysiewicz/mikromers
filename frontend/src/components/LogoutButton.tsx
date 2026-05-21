@@ -5,8 +5,8 @@ export default function LogoutButton() {
     const navigate = useNavigate();
 
     const handleLogout = () => {
-        logout(); // make sure this is defined/imported
-        navigate("/login");
+        logout();
+        navigate("/main");
     };
 
     return (

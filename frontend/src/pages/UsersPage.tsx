@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import UserCard from "../components/UserCard";
 import SearchInput from "../components/SearchInput";
+import Pagination from "../components/Pagination.tsx";
 
 type Category = {
     id: number;
@@ -35,7 +36,7 @@ type UsersResponse = {
     size: number;
 };
 
-export default function Users() {
+export default function UsersPage() {
 
     const [users, setUsers] = useState<User[]>([]);
 
@@ -97,34 +98,12 @@ export default function Users() {
                 />
             ))}
 
-            <div
-                style={{
-                    display: "flex",
-                    gap: "10px",
-                    marginTop: "20px",
-                    alignItems: "center"
-                }}
-            >
+            <Pagination
+                page={page}
+                totalPages={totalPages}
+                onPageChange={setPage}
+            />
 
-                <button
-                    disabled={page === 0}
-                    onClick={() => setPage(prev => prev - 1)}
-                >
-                    Previous
-                </button>
-
-                <span>
-                    Page {page + 1} / {totalPages}
-                </span>
-
-                <button
-                    disabled={page + 1 >= totalPages}
-                    onClick={() => setPage(prev => prev + 1)}
-                >
-                    Next
-                </button>
-
-            </div>
         </div>
     );
 }

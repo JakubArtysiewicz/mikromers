@@ -4,6 +4,7 @@ import com.jakart.mikromers.service.CustomUserDetailsService;
 import com.jakart.mikromers.service.JwtAuthFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -43,18 +44,35 @@ public class SecurityConfig {
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-    http.csrf(csrf -> csrf.disable())
-        .userDetailsService(customUserDetailsService)
-        //        .authorizeHttpRequests(
-        //            auth ->
-        // auth.requestMatchers("/api/auth/**").permitAll().anyRequest().authenticated())
-        .sessionManagement(
-            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+      http.csrf(csrf -> csrf.disable())
+              .userDetailsService(customUserDetailsService)
 
+              .authorizeHttpRequests(auth -> auth
+                      // login/register
+                      .requestMatchers("/api/auth/**").permitAll()
+                      // pozwól oglądać JSON w przeglądarce
+                      .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+                      // reszta wymaga JWT
+                      .anyRequest().authenticated()
+              )
+
+              .sessionManagement(session ->
+                      session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+              )
+              .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
+//    http.csrf(csrf -> csrf.disable())
+//        .userDetailsService(customUserDetailsService)
+//                .authorizeHttpRequests(
+//                    auth ->
+//         auth.requestMatchers("/api/auth/**").permitAll().anyRequest().authenticated())
+//        .sessionManagement(
+//            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+;
         //                ENABLED SPRING SECURITY
 
-        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+//        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
 
     return http.build();
   }

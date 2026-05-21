@@ -26,7 +26,7 @@ type User = {
     items: Item[];
 };
 
-export default function UserDetails() {
+export default function UserDetailsPage() {
 
     const { id } = useParams();
 
@@ -68,7 +68,7 @@ export default function UserDetails() {
             </h1>
 
             <p>
-                @{user.username}
+                {user.username}
             </p>
 
             <h2>
