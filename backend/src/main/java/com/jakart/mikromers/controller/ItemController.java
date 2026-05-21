@@ -2,7 +2,6 @@ package com.jakart.mikromers.controller;
 
 import com.jakart.mikromers.dto.CategoryBreadcrumbDto;
 import com.jakart.mikromers.dto.UserItemsDto;
-import com.jakart.mikromers.model.types.Gender;
 import com.jakart.mikromers.model.types.ItemCondition;
 import com.jakart.mikromers.service.CategoryService;
 import com.jakart.mikromers.service.ItemService;
@@ -27,10 +26,9 @@ public class ItemController {
       @RequestParam(required = false) String title,
       @RequestParam(required = false) Double price,
       @RequestParam(required = false) ItemCondition itemCondition,
-      @RequestParam(required = false) Gender gender,
       @RequestParam(required = false) Long categoryId,
       Pageable pageable) {
-    return itemService.getItems(id, title, price, itemCondition, gender, categoryId, pageable);
+    return itemService.getItems(id, title, price, itemCondition, categoryId, pageable);
   }
 
   @GetMapping("/{id}")
@@ -39,9 +37,9 @@ public class ItemController {
   }
 
   @GetMapping("{id}/breadcrumb")
-  public List<CategoryBreadcrumbDto> getItemBreadcrumbById(@PathVariable("id") Long id){
-      Gender gender = itemService.geItemsById(id).gender();
-      return categoryService.getBreadcrumbs(id,gender);
+  public List<CategoryBreadcrumbDto> getItemBreadcrumbByItemId(@PathVariable("id") Long id){
+      Long categoryIdByItemId = itemService.geItemsById(id).category().id();
+      return categoryService.getBreadcrumbs(categoryIdByItemId);
   }
 
 }

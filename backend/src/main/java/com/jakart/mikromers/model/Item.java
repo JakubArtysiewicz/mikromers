@@ -1,6 +1,5 @@
 package com.jakart.mikromers.model;
 
-import com.jakart.mikromers.model.types.Gender;
 import com.jakart.mikromers.model.types.ItemCondition;
 import jakarta.persistence.*;
 import java.util.ArrayList;
@@ -34,9 +33,6 @@ public class Item {
 
   @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<ItemImage> images = new ArrayList<>();
-
-  @Enumerated(EnumType.STRING)
-  private Gender gender;
 
   @ManyToOne private Category category;
 

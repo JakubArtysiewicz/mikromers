@@ -1,7 +1,6 @@
 package com.jakart.mikromers.specification;
 
 import com.jakart.mikromers.model.Item;
-import com.jakart.mikromers.model.types.Gender;
 import com.jakart.mikromers.model.types.ItemCondition;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -10,7 +9,7 @@ import java.util.List;
 public class ItemSpecification {
 
     public static Specification<Item> filter(
-            Long id, String title, Double price, ItemCondition itemCondition, Gender gender, List<Long> categoryIds) {
+            Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds) {
 
         return (root, query, cb) -> {
             var predicate = cb.conjunction();
@@ -33,9 +32,9 @@ public class ItemSpecification {
                 predicate = cb.and(predicate, cb.equal(root.get("itemCondition"), itemCondition));
             }
 
-            if (gender != null){
-                predicate = cb.and(predicate, cb.equal(root.get("gender"), gender));
-            }
+//            if (gender != null){
+//                predicate = cb.and(predicate, cb.equal(root.get("gender"), gender));
+//            }
 
             if (categoryIds != null && !categoryIds.isEmpty()) {
 
