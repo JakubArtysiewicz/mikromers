@@ -9,6 +9,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 // import ItemsPage from "./pages/ItemsPage.tsx";
 import {TestPage} from "./pages/TestPage.tsx";
 import "./styles/index.css"
+import LoginPage from "./pages/LoginPage.tsx";
 
 
 createRoot(document.getElementById('root')!).render(
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
             <BrowserRouter>
                 <Routes>
                     <Route path="/test" element={<TestPage/>}/>
+                    <Route path="/login" element={<LoginPage onSubmit={()=>null}/>} />
                 </Routes>
             </BrowserRouter>
     </StrictMode>

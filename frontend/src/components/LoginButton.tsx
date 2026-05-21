@@ -7,9 +7,21 @@ export default function LoginButton() {
     return (
         <button
             onClick={() => navigate("/login")}
-            className="mb-4 block rounded bg-green-600 px-3 py-2 text-center"
+            className="
+                inline-flex items-center justify-center
+                rounded-xl
+                bg-black
+                px-5 py-2.5
+                text-sm font-semibold text-white
+                shadow-sm
+                transition
+                hover:scale-[1.02]
+                hover:bg-white
+                hover:text-black
+                active:scale-[0.98]
+            "
         >
-            Login
+            Login/Register
         </button>
     );
 }

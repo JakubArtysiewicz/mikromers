@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import LoginButton from "./LoginButton.tsx";
 
 type User = {
     id: number;
@@ -29,32 +31,29 @@ export default function UserAvatar() {
 
     }, []);
 
-    // NO USER
     if (!user) {
-
         return (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600">
-                ?
-            </div>
+            <LoginButton/>
         );
     }
 
-    // USER WITHOUT AVATAR
     if (!user.avatarUrl) {
-
         return (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
-                {user.username?.[0]?.toUpperCase() || "?"}
-            </div>
+            <Link to={`/users/${user.id}`}>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white hover:opacity-80">
+                    {user.username?.[0]?.toUpperCase() || "?"}
+                </div>
+            </Link>
         );
     }
 
-    // USER WITH AVATAR
     return (
-        <img
-            src={user.avatarUrl}
-            alt="User avatar"
-            className="h-10 w-10 rounded-full object-cover"
-        />
+        <Link to={`/users/${user.id}`}>
+            <img
+                src={user.avatarUrl}
+                alt="User avatar"
+                className="h-10 w-10 rounded-full object-cover hover:opacity-80"
+            />
+        </Link>
     );
 }
