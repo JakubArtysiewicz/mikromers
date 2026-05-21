@@ -1,5 +1,6 @@
 import {type ReactNode, useState} from "react";
 import SearchInput from "../components/SearchInput.tsx";
+import UserAvatar from "../components/UserAvatar.tsx";
 
 type MainLayoutProps = {
     children: ReactNode;
@@ -19,9 +20,7 @@ export function MainLayout({ children }: MainLayoutProps) {
                         onChange={setSearch}
                         placeholder="Search items..."
                     />
-                    <div className="font-medium">
-                        Zalogowany: admin
-                    </div>
+                    <UserAvatar />
                 </div>
             </header>
 
