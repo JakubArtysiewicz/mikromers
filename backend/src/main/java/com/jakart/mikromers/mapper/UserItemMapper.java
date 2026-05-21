@@ -1,12 +1,22 @@
 package com.jakart.mikromers.mapper;
 
 import com.jakart.mikromers.dto.UserItemsDto;
+import com.jakart.mikromers.dto.UserItemsSimplifiedDto;
 import com.jakart.mikromers.model.Item;
 import com.jakart.mikromers.model.ItemImage;
 import java.util.List;
 
 public class UserItemMapper {
-
+  public static UserItemsSimplifiedDto toSimplifiedDto(Item item){
+      return new UserItemsSimplifiedDto(
+        item.getId(),
+              item.getTitle(),
+              item.getPrice(),
+              item.getMainImageUrl(),
+              item.getItemCondition(),
+              item.getCategory().getId()
+      );
+  }
   public static UserItemsDto toDto(Item item) {
     return new UserItemsDto(
         item.getId(),

@@ -2,6 +2,7 @@ package com.jakart.mikromers.service;
 
 import com.cloudinary.Cloudinary;
 import com.jakart.mikromers.dto.UserItemsDto;
+import com.jakart.mikromers.dto.UserItemsSimplifiedDto;
 import com.jakart.mikromers.mapper.UserItemMapper;
 import com.jakart.mikromers.model.Item;
 import com.jakart.mikromers.model.types.ItemCondition;
@@ -22,12 +23,32 @@ public class ItemService {
   private final ItemRepository itemRepository;
   private final CategoryService categoryService;
 
-  public Page<UserItemsDto> getItems(
+  public Page<UserItemsSimplifiedDto> getItems(
+          Long id,
+          String title,
+          Double price,
+          ItemCondition itemCondition,
+          Long categoryId,
+          Pageable pageable
+  ){
+      List<Long> categoryIds = null;
+      if (categoryIds != null) {
+          categoryIds =
+                  categoryService.getAllCategoryIds(
+                          categoryId
+                  );
+      }
+      return itemRepository
+              .findAll(ItemSpecification.filter(id,title,price,itemCondition,categoryIds), pageable)
+              .map(UserItemMapper::toSimplifiedDto);
+
+  }
+
+  public Page<UserItemsDto> getItemsHeavy(
       Long id,
       String title,
       Double price,
       ItemCondition itemCondition,
-//      Gender gender,
       Long categoryId,
       Pageable pageable) {
 

@@ -8,6 +8,7 @@ import java.util.List;
 
 public class ItemSpecification {
 
+
     public static Specification<Item> filter(
             Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds) {
 
@@ -31,10 +32,6 @@ public class ItemSpecification {
             if (itemCondition != null) {
                 predicate = cb.and(predicate, cb.equal(root.get("itemCondition"), itemCondition));
             }
-
-//            if (gender != null){
-//                predicate = cb.and(predicate, cb.equal(root.get("gender"), gender));
-//            }
 
             if (categoryIds != null && !categoryIds.isEmpty()) {
 
