@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import CategoryMenuItem from "./CategoryMenuItem";
 
 export default function CategoryMenu() {
 
@@ -121,50 +122,28 @@ export default function CategoryMenu() {
                                 key={level}
                                 className="min-w-[250px] border-r p-4"
                             >
+                                <div className="max-h-[200px] overflow-y-auto pr-1">
 
-                                <div className="space-y-1">
+                                    <div className="space-y-1">
 
-                                    {column.map((item) => {
+                                        {column.map((item) => {
 
-                                        const isActive =
-                                            path[level]?.id === item.id;
-                                        return (
-                                            <div
-                                                key={item.id}
-                                                className={`flex items-center justify-between rounded-lg text-sm transition ${
-                                                    isActive
-                                                        ? "bg-slate-100 font-semibold"
-                                                        : "hover:bg-slate-50"
-                                                }`}
-                                            >
+                                            const isActive =
+                                                path[level]?.id === item.id;
+                                            return (
+                                                <CategoryMenuItem
+                                                    key={item.id}
+                                                    item={item}
+                                                    level={level}
+                                                    isActive={isActive}
+                                                    handleCategoryClick={handleCategoryClick}
+                                                />
+                                            );
+                                        })}
 
-                                                {/* LINK TO CATEGORY */}
-                                                <a
-                                                    href={`/category/${item.id}`}
-                                                    className="flex-1 px-3 py-2 text-left"
-                                                >
-                                                    {item.name}
-                                                </a>
-
-                                                {/* OPEN CHILDREN */}
-                                                {item.categoryBreadcrumbChild?.length > 0 && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            handleCategoryClick(item, level)
-                                                        }
-                                                        className="px-3 py-2 text-slate-500 hover:text-black"
-                                                    >
-                                                        →
-                                                    </button>
-                                                )}
-
-                                            </div>
-                                        );
-                                    })}
+                                    </div>
 
                                 </div>
-
                             </div>
 
                         ))}
