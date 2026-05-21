@@ -1,6 +1,8 @@
 package com.jakart.mikromers.service;
 
 import com.jakart.mikromers.dto.CategoryBreadcrumbDto;
+import com.jakart.mikromers.dto.CategoryMenuBreadcrumbDto;
+import com.jakart.mikromers.mapper.CategoryMapper;
 import com.jakart.mikromers.model.Category;
 import com.jakart.mikromers.repository.CategoryRepository;
 import jakarta.transaction.Transactional;
@@ -38,6 +40,15 @@ public class CategoryService {
         }
         Collections.reverse(breadcrumbs);
         return breadcrumbs;
+    }
+
+    public List<CategoryMenuBreadcrumbDto> getBreadcrumbsToMenu(
+    ){
+        List<Category> rootCategories = categoryRepository.findByParentIsNull();
+
+        return rootCategories.stream()
+                .map(CategoryMapper::mapToMenuDto)
+                .toList();
     }
 
     public List<Long> getAllCategoryIds(Long categoryId) {

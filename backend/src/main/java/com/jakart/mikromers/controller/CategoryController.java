@@ -1,6 +1,7 @@
 package com.jakart.mikromers.controller;
 
 import com.jakart.mikromers.dto.CategoryBreadcrumbDto;
+import com.jakart.mikromers.dto.CategoryMenuBreadcrumbDto;
 import com.jakart.mikromers.service.CategoryService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,11 @@ import java.util.List;
 @AllArgsConstructor
 public class CategoryController {
     private final CategoryService categoryService;
+
+    @GetMapping("category-menu")
+    public List<CategoryMenuBreadcrumbDto> getCategoryBreadcrumbToCategoryMenu(){
+        return categoryService.getBreadcrumbsToMenu();
+    }
 
     @GetMapping("{id}/breadcrumb")
     public List<CategoryBreadcrumbDto> getItemBreadcrumbByCategoryId(@PathVariable("id") Long id){
