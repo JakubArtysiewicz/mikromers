@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import LoginButton from "./LoginButton.tsx";
+import LogoutButton from "./LogoutButton.tsx";
 
 type User = {
     id: number;
@@ -39,21 +40,47 @@ export default function UserAvatar() {
 
     if (!user.avatarUrl) {
         return (
-            <Link to={`/users/${user.id}`}>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white hover:opacity-80">
-                    {user.username?.[0]?.toUpperCase() || "?"}
-                </div>
-            </Link>
+            <div className="flex items-center gap-2">
+                <Link to={`/users/${user.id}`}>
+                    <div
+                        className="
+                        flex
+                        h-10
+                        w-10
+                        items-center
+                        justify-center
+                        rounded-full
+                        bg-black
+                        text-sm
+                        font-semibold
+                        text-white
+                        hover:opacity-80
+                    "
+                    >
+                        {user.username?.[0]?.toUpperCase() || "?"}
+                    </div>
+                </Link>
+                <LogoutButton />
+            </div>
         );
     }
 
     return (
-        <Link to={`/users/${user.id}`}>
-            <img
-                src={user.avatarUrl}
-                alt="User avatar"
-                className="h-10 w-10 rounded-full object-cover hover:opacity-80"
-            />
-        </Link>
+        <div className="flex items-center gap-2">
+            <Link to={`/users/${user.id}`}>
+                <img
+                    src={user.avatarUrl}
+                    alt="User avatar"
+                    className="
+                    h-10
+                    w-10
+                    rounded-full
+                    object-cover
+                    hover:opacity-80
+                "
+                />
+            </Link>
+            <LogoutButton />
+        </div>
     );
 }

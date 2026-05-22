@@ -1,18 +1,21 @@
-import { useNavigate } from "react-router-dom";
-import {logout} from "../auth/AuthHelper.ts";
-
 export default function LogoutButton() {
-    const navigate = useNavigate();
 
     const handleLogout = () => {
-        logout();
-        navigate("/main");
+        localStorage.removeItem("token");
+        window.location.href = "/test";
     };
-
     return (
         <button
+            type="button"
             onClick={handleLogout}
-            className="mb-4 rounded bg-red-600 px-3 py-2"
+            className="
+                rounded-lg
+                border
+                px-3
+                py-2
+                text-sm
+                hover:bg-slate-100
+            "
         >
             Logout
         </button>

@@ -23,6 +23,9 @@ const LoginInputs = ({
             password: "",
         });
 
+    const [showPassword, setShowPassword] =
+        useState(false);
+
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement>
     ) => {
@@ -140,37 +143,69 @@ const LoginInputs = ({
 
                         <label
                             className="
-                                mb-2
-                                block
-                                text-sm
-                                font-medium
-                                text-gray-700
-                            "
+            mb-2
+            block
+            text-sm
+            font-medium
+            text-gray-700
+        "
                         >
                             Password
                         </label>
 
-                        <input
-                            type="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="••••••••"
-                            className="
-                                w-full
-                                rounded-xl
-                                border
-                                border-gray-300
-                                px-4
-                                py-3
-                                outline-none
-                                transition-all
-                                focus:border-black
-                                focus:ring-2
-                                focus:ring-black/10
-                            "
-                            required
-                        />
+                        <div className="relative">
+
+                            <input
+                                type={
+                                    showPassword
+                                        ? "text"
+                                        : "password"
+                                }
+                                name="password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                placeholder="••••••••"
+                                className="
+                w-full
+                rounded-xl
+                border
+                border-gray-300
+                px-4
+                py-3
+                pr-16
+                outline-none
+                transition-all
+                focus:border-black
+                focus:ring-2
+                focus:ring-black/10
+            "
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setShowPassword(
+                                        (prev) => !prev
+                                    )
+                                }
+                                className="
+                absolute
+                right-3
+                top-1/2
+                -translate-y-1/2
+                text-sm
+                font-medium
+                text-slate-500
+                hover:text-black
+            "
+                            >
+                                {showPassword
+                                    ? "Hide"
+                                    : "Show"}
+                            </button>
+
+                        </div>
 
                     </div>
 
