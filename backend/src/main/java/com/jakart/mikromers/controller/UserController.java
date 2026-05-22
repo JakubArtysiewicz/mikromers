@@ -1,5 +1,6 @@
 package com.jakart.mikromers.controller;
 
+import com.jakart.mikromers.dto.UserDetailedDto;
 import com.jakart.mikromers.dto.UserDto;
 import com.jakart.mikromers.dto.UserSimplifiedDto;
 import com.jakart.mikromers.service.UserService;
@@ -28,8 +29,13 @@ public class UserController {
     return userService.getUsers(id, name, surname, username, pageable);
   }
 
+//  @GetMapping("/{id}")
+//  public UserSimplifiedDto getUserById(@PathVariable Long id) {
+//    return userService.getUserById(id);
+//  }
+
   @GetMapping("/{id}")
-  public UserSimplifiedDto getUserById(@PathVariable Long id) {
-    return userService.getUserById(id);
+    public UserDetailedDto getUserDetailsById(@PathVariable Long id){
+      return userService.getUserDetailsById(id);
   }
 }

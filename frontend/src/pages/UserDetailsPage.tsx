@@ -3,7 +3,6 @@ import {useParams} from "react-router-dom";
 import ItemCard from "../components/ItemCard.tsx";
 import ItemsGrid from "../components/ItemsRow.tsx";
 import CategoryMenu from "../components/CategoryMenu.tsx";
-import MainItemsView from "../components/MainItemsView.tsx";
 import {MainLayout} from "../layouts/MainLayout.tsx";
 
 type Item = {
@@ -80,14 +79,17 @@ const UserDetailsPage = () => {
                     <div className="flex items-center gap-4">
                         <div
                             className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold">
-                            {user.name?.charAt(0)}
+                            {user.username?.charAt(0)}
                         </div>
 
                         <div>
                             <h1 className="text-xl font-semibold">
-                                {user.name} {user.surname}
+                                {user.bio}
                             </h1>
-                            <p className="text-gray-500">@{user.username}</p>
+                            <p className="text-gray-500">
+                                bio:{" "}
+                                {user.username}
+                            </p>
                         </div>
                     </div>
 

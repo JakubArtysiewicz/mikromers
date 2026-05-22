@@ -1,5 +1,6 @@
 package com.jakart.mikromers.service;
 
+import com.jakart.mikromers.dto.UserDetailedDto;
 import com.jakart.mikromers.dto.UserDto;
 import com.jakart.mikromers.dto.UserSimplifiedDto;
 import com.jakart.mikromers.mapper.UserMapper;
@@ -31,5 +32,12 @@ public class UserService {
                 .orElseThrow(() ->
                         new RuntimeException("User not found")
                 );
+    }
+    public UserDetailedDto getUserDetailsById(Long id){
+      return userRepository.findById(id)
+              .map(UserMapper::toDetailedDto)
+              .orElseThrow(
+                      () -> new RuntimeException("User not found")
+              );
     }
 }
