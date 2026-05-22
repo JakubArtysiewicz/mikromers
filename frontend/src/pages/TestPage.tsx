@@ -10,22 +10,6 @@ export function TestPage() {
         useState("");
 
     return (
-        <MainLayout
-            search={inputValue}
-            setSearch={setInputValue}
-            onSearch={() =>
-                setSearch(inputValue)
-            }
-        >
-            <CategoryMenu />
-            <div>
-                <h1 className="text-3xl font-bold">
-                    Test Playground
-                </h1>
-                <MainItemsView
-                    search={search}
-                />
-            </div>
-        </MainLayout>
+        "a"
     );
 }
