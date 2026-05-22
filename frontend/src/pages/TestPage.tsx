@@ -1,6 +1,3 @@
-import LoginButton from "../components/LoginButton.tsx";
-import LogoutButton from "../components/LogoutButton.tsx";
-import UserCard from "../components/UserCard.tsx";
 import {MainLayout} from "../layouts/MainLayout.tsx";
 import Pagination from "../components/Pagination.tsx";
 import {useState} from "react";
@@ -16,18 +13,6 @@ export function TestPage() {
                     Test Playground
                 </h1>
 
-                <LoginButton></LoginButton>
-
-                <LogoutButton></LogoutButton>
-
-                <UserCard
-                    user={{
-                        id: 1,
-                        name: "John",
-                        surname: "Doe",
-                        username: "johndoe",
-                    }}
-                />
                 <Pagination page={page} totalPages={5} onPageChange={setPage}/>
             </div>
         </MainLayout>
