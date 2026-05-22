@@ -84,11 +84,11 @@ const UserDetailsPage = () => {
 
                         <div>
                             <h1 className="text-xl font-semibold">
-                                {user.bio}
+                                {user.username}
                             </h1>
                             <p className="text-gray-500">
                                 bio:{" "}
-                                {user.username}
+                                {user.bio}
                             </p>
                         </div>
                     </div>

@@ -25,8 +25,8 @@ public class UserMapper {
   public static UserDetailedDto toDetailedDto(User user){
         return new UserDetailedDto(
                 user.getId(),
-                user.getBio(),
                 user.getAccount().getUsername(),
+                user.getBio(),
                 user.getAvatarUrl(),
                 user.getItems().stream().map(UserItemMapper::toSimplifiedDto).toList()
         );
