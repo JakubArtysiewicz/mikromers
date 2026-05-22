@@ -1,3 +1,5 @@
+import ItemCard from "./ItemCard.tsx";
+
 const ItemsGrid = ({
                        items = [],
                        hasMore,
@@ -18,9 +20,7 @@ const ItemsGrid = ({
                 lg:grid-cols-5
             ">
                 {items.map((item) => (
-                    <div key={item.id}>
-                        {renderItem ? renderItem(item) : null}
-                    </div>
+                <ItemCard item={item}/>
                 ))}
             </div>
 
