@@ -13,7 +13,7 @@ public class UserMapper {
                 user.getAccount().getUsername(),
                 user.getItems().stream().map(UserItemMapper::toDto).toList());
     }
-  public static UserSimplifiedDto toSimplidfiedDto(User user) {
+  public static UserSimplifiedDto toSimplifiedDto(User user) {
     return new UserSimplifiedDto(
         user.getId(),
         user.getAccount().getName(),

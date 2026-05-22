@@ -2,7 +2,6 @@ import {type ReactNode, useState} from "react";
 import SearchInput from "../components/SearchInput.tsx";
 import UserAvatar from "../components/UserAvatar.tsx";
 import Logo from "../components/Logo.tsx";
-import LogoutButton from "../components/LogoutButton.tsx";
 
 type MainLayoutProps = {
     children: ReactNode;

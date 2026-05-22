@@ -22,12 +22,14 @@ public class UserService {
 
     return userRepository
         .findAll(UserSpecification.filter(id, name, surname, username), pageable)
-        .map(UserMapper::toSimplidfiedDto);
+        .map(UserMapper::toSimplifiedDto);
   }
 
-  public UserDto getUserById(Long id) {
-    User user =
-        userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
-    return UserMapper.toDto(user);
-  }
+    public UserSimplifiedDto getUserById(Long id) {
+        return userRepository.findById(id)
+                .map(UserMapper::toSimplifiedDto)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found")
+                );
+    }
 }

@@ -12,7 +12,7 @@ export default function CategoryMenu() {
     const wrapperRef = useRef(null);
 
     useEffect(() => {
-        fetch("api/category/category-menu")
+        fetch("/api/category/category-menu")
             .then(res => res.json())
             .then(json => setData(json));
     }, []);

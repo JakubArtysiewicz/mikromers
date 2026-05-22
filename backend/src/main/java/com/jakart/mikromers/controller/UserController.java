@@ -29,7 +29,7 @@ public class UserController {
   }
 
   @GetMapping("/{id}")
-  public UserDto getUserById(@PathVariable Long id) {
+  public UserSimplifiedDto getUserById(@PathVariable Long id) {
     return userService.getUserById(id);
   }
 }

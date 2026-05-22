@@ -4,6 +4,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {TestPage} from "./pages/TestPage.tsx";
 import "./styles/index.css"
 import {LoginPage} from "./pages/LoginPage.tsx";
+import UserDetailsPage from "./pages/UserDetailsPage.tsx";
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -11,6 +12,7 @@ createRoot(document.getElementById('root')!).render(
                 <Routes>
                     <Route path="/test" element={<TestPage/>}/>
                     <Route path="/login" element={<LoginPage/>} />
+                    <Route path="/users/:id" element={<UserDetailsPage />} />
                 </Routes>
             </BrowserRouter>
     </StrictMode>

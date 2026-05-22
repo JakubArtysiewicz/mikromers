@@ -5,6 +5,7 @@ import {
     useRef,
     useState
 } from "react";
+import ItemsGrid from "./ItemsRow.tsx";
 
 type Item = {
     id: number;
@@ -170,53 +171,12 @@ export default function MainItemsView({
     }, [loading, hasMore, search]);
 
     return (
-        <div className="space-y-4">
-
-            {/* GRID */}
-            <div
-                className="
-                    grid
-                    grid-cols-2
-                    gap-2
-                    md:grid-cols-3
-                    lg:grid-cols-5
-                "
-            >
-
-                {items.map((item) => (
-
-                    <ItemCard
-                        key={item.id}
-                        item={item}
-                    />
-
-                ))}
-
-            </div>
-
-            {/* OBSERVER TARGET */}
-            {hasMore && (
-                <div
-                    ref={observerRef}
-                    className="h-10"
-                />
-            )}
-
-            {/* LOADING */}
-            {loading && (
-                <div className="text-center text-sm text-slate-500">
-                    Ładowanie...
-                </div>
-            )}
-
-            {/* EMPTY */}
-            {!loading &&
-                items.length === 0 && (
-                    <div className="text-center text-sm text-slate-500">
-                        Brak przedmiotów
-                    </div>
-                )}
-
-        </div>
+        <ItemsGrid
+            items={items}
+            loading={loading}
+            hasMore={hasMore}
+            observerRef={observerRef}
+            renderItem={(item) => <ItemCard item={item} />}
+        />
     );
 }

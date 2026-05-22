@@ -48,6 +48,7 @@ public class SecurityConfig {
               .userDetailsService(customUserDetailsService)
 
               .authorizeHttpRequests(auth -> auth
+                      .requestMatchers("/api/users/**").permitAll()
                       .requestMatchers("/api/auth/login").permitAll()
                       .requestMatchers("/api/items/**").permitAll()
                       .requestMatchers("/api/category/**").permitAll()

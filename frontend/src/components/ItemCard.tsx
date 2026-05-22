@@ -1,3 +1,5 @@
+import {Link} from "react-router-dom";
+
 type Item = {
     id: number;
     title: string;
@@ -21,8 +23,8 @@ export default function ItemCard({
         "https://placehold.co/300x300?text=No+Image";
 
     return (
-        <a
-            href={`/items/${item.id}`}
+        <Link
+            to={`/items/${item.id}`}
             className="
                 group
                 overflow-hidden
@@ -61,6 +63,6 @@ export default function ItemCard({
 
             </div>
 
-        </a>
+        </Link>
     );
 }
