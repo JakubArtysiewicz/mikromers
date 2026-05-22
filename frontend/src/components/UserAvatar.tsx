@@ -14,7 +14,7 @@ export default function UserAvatar() {
 
     useEffect(() => {
 
-        fetch("api/auth/me", {
+        fetch("/api/auth/me", {
             headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`
             }

@@ -1,24 +1,36 @@
 import {useState} from "react";
 
 type LoginFormData = {
-    email: string;
+    username: string;
     password: string;
 };
 
 type LoginProps = {
-    onSubmit: (data: LoginFormData) => void;
+    onSubmit: (
+        data: LoginFormData
+    ) => void;
+    error?: string;
 };
 
-const LoginInputs = ({onSubmit}: LoginProps) => {
-    const [formData, setFormData] = useState<LoginFormData>({
-        email: "",
-        password: "",
-    });
+const LoginInputs = ({
+                         onSubmit,
+                         error
+                     }: LoginProps) => {
+
+    const [formData, setFormData] =
+        useState<LoginFormData>({
+            username: "",
+            password: "",
+        });
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement>
     ) => {
-        const {name, value} = e.target;
+
+        const {
+            name,
+            value
+        } = e.target;
 
         setFormData((prev) => ({
             ...prev,
@@ -29,24 +41,26 @@ const LoginInputs = ({onSubmit}: LoginProps) => {
     const handleSubmit = (
         e: React.FormEvent<HTMLFormElement>
     ) => {
+
         e.preventDefault();
+
         onSubmit(formData);
     };
 
     return (
-                <div
-                    className="
+        <div
+            className="
                 flex
                 min-h-screen
                 items-center
                 justify-center
-                bg-gray-100
                 px-4
             "
-                >
-                    <form
-                        onSubmit={handleSubmit}
-                        className="
+        >
+
+            <form
+                onSubmit={handleSubmit}
+                className="
                     w-full
                     max-w-md
                     rounded-3xl
@@ -54,94 +68,136 @@ const LoginInputs = ({onSubmit}: LoginProps) => {
                     p-8
                     shadow-xl
                 "
+            >
+
+                <div className="mb-8 text-center">
+
+                    <h1
+                        className="
+                            text-3xl
+                            font-bold
+                            text-gray-900
+                        "
                     >
-                        <div className="mb-8 text-center">
-                            <h1 className="text-3xl font-bold text-gray-900">
-                                Welcome Back
-                            </h1>
+                        Welcome Back
+                    </h1>
 
-                            <p className="mt-2 text-sm text-gray-500">
-                                Login to your account
-                            </p>
-                        </div>
+                    <p
+                        className="
+                            mt-2
+                            text-sm
+                            text-gray-500
+                        "
+                    >
+                        Login to your account
+                    </p>
 
-                        <div className="space-y-5">
-                            <div>
-                                <label
-                                    className="
-                                mb-2
-                                block
-                                text-sm
-                                font-medium
-                                text-gray-700
-                            "
-                                >
-                                    Email
-                                </label>
+                </div>
 
-                                <input
-                                    type="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="you@example.com"
-                                    className="
-                                w-full
-                                rounded-xl
-                                border
-                                border-gray-300
-                                px-4
-                                py-3
-                                outline-none
-                                transition-all
-                                focus:border-black
-                                focus:ring-2
-                                focus:ring-black/10
-                            "
-                                    required
-                                />
-                            </div>
+                <div className="space-y-5">
 
-                            <div>
-                                <label
-                                    className="
-                                mb-2
-                                block
-                                text-sm
-                                font-medium
-                                text-gray-700
-                            "
-                                >
-                                    Password
-                                </label>
+                    {/* USERNAME */}
+                    <div>
 
-                                <input
-                                    type="password"
-                                    name="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    placeholder="••••••••"
-                                    className="
-                                w-full
-                                rounded-xl
-                                border
-                                border-gray-300
-                                px-4
-                                py-3
-                                outline-none
-                                transition-all
-                                focus:border-black
-                                focus:ring-2
-                                focus:ring-black/10
-                            "
-                                    required
-                                />
-                            </div>
-                        </div>
-
-                        <button
-                            type="submit"
+                        <label
                             className="
+                                mb-2
+                                block
+                                text-sm
+                                font-medium
+                                text-gray-700
+                            "
+                        >
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            value={formData.username}
+                            onChange={handleChange}
+                            placeholder="your_username"
+                            className="
+                                w-full
+                                rounded-xl
+                                border
+                                border-gray-300
+                                px-4
+                                py-3
+                                outline-none
+                                transition-all
+                                focus:border-black
+                                focus:ring-2
+                                focus:ring-black/10
+                            "
+                            required
+                        />
+
+                    </div>
+
+                    {/* PASSWORD */}
+                    <div>
+
+                        <label
+                            className="
+                                mb-2
+                                block
+                                text-sm
+                                font-medium
+                                text-gray-700
+                            "
+                        >
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            placeholder="••••••••"
+                            className="
+                                w-full
+                                rounded-xl
+                                border
+                                border-gray-300
+                                px-4
+                                py-3
+                                outline-none
+                                transition-all
+                                focus:border-black
+                                focus:ring-2
+                                focus:ring-black/10
+                            "
+                            required
+                        />
+
+                    </div>
+
+                </div>
+
+                {error && (
+
+                    <div
+                        className="
+            rounded-xl
+            border
+            border-red-200
+            bg-red-50
+            px-4
+            py-3
+            text-sm
+            text-red-600
+        "
+                    >
+                        {error}
+                    </div>
+
+                )}
+
+                <button
+                    type="submit"
+                    className="
                         mt-8
                         w-full
                         rounded-xl
@@ -154,32 +210,36 @@ const LoginInputs = ({onSubmit}: LoginProps) => {
                         hover:bg-gray-800
                         active:scale-[0.98]
                     "
-                        >
-                            Sign In
-                        </button>
+                >
+                    Sign In
+                </button>
 
-                        <p
-                            className="
+                <p
+                    className="
                         mt-6
                         text-center
                         text-sm
                         text-gray-500
                     "
-                        >
-                            Don’t have an account?{" "}
-                            <span
-                                className="
+                >
+                    Don&apos;t have an account?{" "}
+
+                    <span
+                        className="
                             cursor-pointer
                             font-medium
                             text-black
                             hover:underline
                         "
-                            >
+                    >
                         Register
                     </span>
-                        </p>
-                    </form>
-                </div>
+
+                </p>
+
+            </form>
+
+        </div>
     );
 };
 

@@ -278,6 +278,9 @@ export default function MainItemsView({
                     size: "20"
                 });
 
+            const token =
+                localStorage.getItem("token");
+
             const res = await fetch(
                 `/api/items?${params}`
             );

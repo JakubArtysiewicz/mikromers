@@ -1,8 +1,15 @@
 import {MainLayout} from "../layouts/MainLayout.tsx";
 import CategoryMenu from "../components/CategoryMenu.tsx";
 import MainItemsView from "../components/MainItemsView.tsx";
+import {useState} from "react";
 
 export default function MainItemsPage() {
+    const [inputValue, setInputValue] =
+        useState("");
+
+    const [search, setSearch] =
+        useState("");
+
     return (
         <MainLayout
             search={inputValue}

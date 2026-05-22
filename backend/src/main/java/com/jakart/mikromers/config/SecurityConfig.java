@@ -48,13 +48,12 @@ public class SecurityConfig {
               .userDetailsService(customUserDetailsService)
 
               .authorizeHttpRequests(auth -> auth
-                      // login/register
-                      .requestMatchers("/api/auth/**").permitAll()
-                      // pozwól oglądać JSON w przeglądarce
-                      .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
-                      // reszta wymaga JWT
+                      .requestMatchers("/api/auth/login").permitAll()
+                      .requestMatchers("/api/items/**").permitAll()
+                      .requestMatchers("/api/category/**").permitAll()
                       .anyRequest().authenticated()
               )
+
 
               .sessionManagement(session ->
                       session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
