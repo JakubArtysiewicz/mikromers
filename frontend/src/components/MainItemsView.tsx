@@ -33,32 +33,60 @@ export default function MainItemsView({
         useRef(0);
 
     useEffect(() => {
+
         const query = new URLSearchParams();
+
         if (search) {
             query.set("title", search);
         }
+
         if (categoryId) {
             query.set("categoryId", categoryId);
         }
+
         const token =
             localStorage.getItem("token");
+
+        const headers: HeadersInit = {};
+
+        if (token) {
+            headers.Authorization =
+                `Bearer ${token}`;
+        }
+
         setLoading(true);
+
         fetch(
             `/api/items?${query.toString()}`,
             {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
+                headers
             }
         )
-            .then(res => res.json())
+            .then(res => {
+
+                if (!res.ok) {
+                    throw new Error(
+                        "Failed to fetch items"
+                    );
+                }
+
+                return res.json();
+            })
+
             .then(data => {
                 setItems(data.content || []);
             })
+
+            .catch(err => {
+                console.error(err);
+            })
+
             .finally(() => {
                 setLoading(false);
             });
+
     }, [search, categoryId]);
+
     if (loading) {
         return (
             <div className="mt-6">
@@ -79,7 +107,7 @@ export default function MainItemsView({
             loading={loading}
             hasMore={hasMore}
             observerRef={observerRef}
-            renderItem={(item) => <ItemCard key={item.id} item={item} />}
+            renderItem={(item) => <ItemCard item={item} />}
         />
     );
 }

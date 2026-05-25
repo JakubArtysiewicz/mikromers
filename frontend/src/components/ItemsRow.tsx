@@ -11,6 +11,7 @@ const ItemsGrid = ({
     return (
         <div className="space-y-4">
 
+
             {/* GRID */}
             <div className="
                 grid
@@ -20,7 +21,7 @@ const ItemsGrid = ({
                 lg:grid-cols-5
             ">
                 {items.map((item) => (
-                <ItemCard item={item}/>
+                <ItemCard key={item.id} item={item}/>
                 ))}
             </div>
 
