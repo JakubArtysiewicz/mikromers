@@ -51,11 +51,12 @@ public class SecurityConfig {
                       .requestMatchers("/api/users/**").permitAll()
                       .requestMatchers("/api/auth/login").permitAll()
                       .requestMatchers("/api/items/**").permitAll()
+                      .requestMatchers("/api/items").permitAll()
+                      .requestMatchers("/api/category/").permitAll()
                       .requestMatchers("/api/category/**").permitAll()
                       .anyRequest().authenticated()
               )
-
-
+              
               .sessionManagement(session ->
                       session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
               )

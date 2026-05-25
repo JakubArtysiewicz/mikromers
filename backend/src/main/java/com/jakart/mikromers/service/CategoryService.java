@@ -52,18 +52,29 @@ public class CategoryService {
     }
 
     public List<Long> getAllCategoryIds(Long categoryId) {
-
         Category category = categoryRepository
                 .findById(categoryId)
                 .orElseThrow(() ->
-                        new RuntimeException(
-                                "Category not found"
-                        )
+                        new RuntimeException("Category not found")
                 );
         List<Long> ids = new ArrayList<>();
+        ids.add(category.getId());
         collectChildrenIds(category, ids);
         return ids;
     }
+
+//    public List<Long> getAllCategoryIds(Long categoryId) {
+//        Category category = categoryRepository
+//                .findById(categoryId)
+//                .orElseThrow(() ->
+//                        new RuntimeException(
+//                                "Category not found"
+//                        )
+//                );
+//        List<Long> ids = new ArrayList<>();
+//        collectChildrenIds(category, ids);
+//        return ids;
+//    }
 
     private void collectChildrenIds(Category category, List<Long> ids) {
         ids.add(category.getId());

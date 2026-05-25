@@ -5,11 +5,13 @@ import {TestPage} from "./pages/TestPage.tsx";
 import "./styles/index.css"
 import {LoginPage} from "./pages/LoginPage.tsx";
 import UserDetailsPage from "./pages/UserDetailsPage.tsx";
+import MainItemsPage from "./pages/MainItemsPage.tsx";
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
             <BrowserRouter>
                 <Routes>
+                    <Route path="/items" element={<MainItemsPage />} />
                     <Route path="/test" element={<TestPage/>}/>
                     <Route path="/login" element={<LoginPage/>} />
                     <Route path="/users/:id" element={<UserDetailsPage />} />

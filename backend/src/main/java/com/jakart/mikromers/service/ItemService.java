@@ -32,7 +32,7 @@ public class ItemService {
           Pageable pageable
   ){
       List<Long> categoryIds = null;
-      if (categoryIds != null) {
+      if (categoryId != null) {
           categoryIds =
                   categoryService.getAllCategoryIds(
                           categoryId
@@ -41,7 +41,6 @@ public class ItemService {
       return itemRepository
               .findAll(ItemSpecification.filter(id,title,price,itemCondition,categoryIds), pageable)
               .map(UserItemMapper::toSimplifiedDto);
-
   }
 
   public Page<UserItemsDto> getItemsHeavy(

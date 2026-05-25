@@ -34,7 +34,8 @@ export default function CategoryMenuItem({
 
             {/* CATEGORY PAGE */}
             <a
-                href={`/category/${item.id}`}
+                href={`/items?categoryId=${item.id}`}
+                // href={`/category/${item.id}`}
                 className="flex-1 px-3 py-2 text-left hover:text-white hover:bg-black rounded-lg"
             >
                 {item.name}
