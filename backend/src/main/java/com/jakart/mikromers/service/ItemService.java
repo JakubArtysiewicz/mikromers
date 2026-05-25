@@ -30,7 +30,7 @@ public class ItemService {
           Double price,
           ItemCondition itemCondition,
           Long categoryId,
-          Long brandId,
+          List<Long> brandIds,
           Pageable pageable
   ){
       List<Long> categoryIds = null;
@@ -40,8 +40,9 @@ public class ItemService {
                           categoryId
                   );
       }
+
       return itemRepository
-              .findAll(ItemSpecification.filter(id,title,price,itemCondition,categoryIds, brandId), pageable)
+              .findAll(ItemSpecification.filter(id,title,price,itemCondition,categoryIds, brandIds), pageable)
               .map(UserItemMapper::toSimplifiedDto);
   }
 
@@ -51,7 +52,7 @@ public class ItemService {
       Double price,
       ItemCondition itemCondition,
       Long categoryId,
-      Long brandId,
+      List<Long> brandIds,
       Pageable pageable) {
 
       List<Long> categoryIds = null;
@@ -63,7 +64,7 @@ public class ItemService {
       }
 
     return itemRepository
-        .findAll(ItemSpecification.filter(id, title, price, itemCondition,categoryIds, brandId), pageable)
+        .findAll(ItemSpecification.filter(id, title, price, itemCondition,categoryIds, brandIds), pageable)
         .map(UserItemMapper::toDto);
   }
 

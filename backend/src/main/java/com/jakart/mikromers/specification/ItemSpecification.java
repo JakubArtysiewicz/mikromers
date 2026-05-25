@@ -11,7 +11,7 @@ public class ItemSpecification {
 
 
     public static Specification<Item> filter(
-            Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds, Long brandId) {
+            Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds, List<Long> brandIds) {
 
         return (root, query, cb) -> {
             var predicate = cb.conjunction();
@@ -44,10 +44,12 @@ public class ItemSpecification {
                                 .in(categoryIds)
                 );
             }
-            if (brandId != null) {
+            if (brandIds != null && !brandIds.isEmpty()) {
                 predicate = cb.and(
                         predicate,
-                        cb.equal(root.get("brand").get("id"), brandId)
+                        root.get("brand")
+                                .get("id")
+                                .in(brandIds)
                 );
             }
             return predicate;

@@ -28,9 +28,9 @@ public class ItemController {
             @RequestParam(required = false) Double price,
             @RequestParam(required = false) ItemCondition itemCondition,
             @RequestParam(required = false) Long categoryId,
-            @RequestParam(required = false) Long brandId,
+            @RequestParam(required = false) List<Long> brandIds,
             Pageable pageable) {
-        return itemService.getItems(id, title, price, itemCondition, categoryId, brandId, pageable);
+        return itemService.getItems(id, title, price, itemCondition, categoryId, brandIds, pageable);
     }
 
 
@@ -42,9 +42,9 @@ public class ItemController {
             @RequestParam(required = false) Double price,
             @RequestParam(required = false) ItemCondition itemCondition,
             @RequestParam(required = false) Long categoryId,
-            @RequestParam(required = false) Long brandId,
+            @RequestParam(required = false) List<Long> brandIds,
             Pageable pageable) {
-        return itemService.getItemsHeavy(id, title, price, itemCondition, categoryId, brandId, pageable);
+        return itemService.getItemsHeavy(id, title, price, itemCondition, categoryId, brandIds, pageable);
     }
 
     @GetMapping("/{id}")
