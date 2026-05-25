@@ -66,9 +66,6 @@ export default function CategoryMenu() {
 
     if (path.length > 0) {
 
-        // first column
-        columns.push(data);
-
         // next columns
         path.forEach((item) => {
 
