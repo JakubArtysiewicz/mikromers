@@ -54,26 +54,14 @@ public class SecurityConfig {
                       .requestMatchers("/api/items").permitAll()
                       .requestMatchers("/api/category/").permitAll()
                       .requestMatchers("/api/category/**").permitAll()
+                      .requestMatchers("/api/brand/**").permitAll()
                       .anyRequest().authenticated()
               )
-              
+
               .sessionManagement(session ->
                       session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
               )
               .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
-
-//    http.csrf(csrf -> csrf.disable())
-//        .userDetailsService(customUserDetailsService)
-//                .authorizeHttpRequests(
-//                    auth ->
-//         auth.requestMatchers("/api/auth/**").permitAll().anyRequest().authenticated())
-//        .sessionManagement(
-//            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-//        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-;
-        //                ENABLED SPRING SECURITY
-
-//        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
 
     return http.build();
   }

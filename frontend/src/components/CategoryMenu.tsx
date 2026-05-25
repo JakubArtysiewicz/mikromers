@@ -68,6 +68,8 @@ export default function CategoryMenu() {
 
         // next columns
         path.forEach((item) => {
+            // first column
+            columns.push(data);
 
             if (
                 item.categoryBreadcrumbChild &&

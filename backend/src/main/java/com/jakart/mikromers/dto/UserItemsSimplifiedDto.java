@@ -8,6 +8,7 @@ public record UserItemsSimplifiedDto(
         double price,
         String mainImageUrl,
         ItemCondition itemCondition,
-        Long categoryId
+        Long categoryId,
+        BrandDto brand
         ) {
 }

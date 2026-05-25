@@ -1,5 +1,6 @@
 package com.jakart.mikromers.specification;
 
+import com.jakart.mikromers.dto.BrandDto;
 import com.jakart.mikromers.model.Item;
 import com.jakart.mikromers.model.types.ItemCondition;
 import org.springframework.data.jpa.domain.Specification;
@@ -10,7 +11,7 @@ public class ItemSpecification {
 
 
     public static Specification<Item> filter(
-            Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds) {
+            Long id, String title, Double price, ItemCondition itemCondition, List<Long> categoryIds, Long brandId) {
 
         return (root, query, cb) -> {
             var predicate = cb.conjunction();
@@ -41,6 +42,12 @@ public class ItemSpecification {
                         root.get("category")
                                 .get("id")
                                 .in(categoryIds)
+                );
+            }
+            if (brandId != null) {
+                predicate = cb.and(
+                        predicate,
+                        cb.equal(root.get("brand").get("id"), brandId)
                 );
             }
             return predicate;
