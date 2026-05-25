@@ -1,48 +1,80 @@
 import { useEffect, useRef, useState } from "react";
 import CategoryMenuItem from "./CategoryMenuItem";
+import BrandMenu from "./BrandMenu.tsx";
+
+type Category = {
+    id: number;
+    name: string;
+    categoryBreadcrumbChild: Category[];
+};
 
 export default function CategoryMenu() {
 
-    const [data, setData] = useState([]);
-    const [open, setOpen] = useState(false);
+    const [data, setData] =
+        useState<Category[]>([]);
 
-    // active path
-    const [path, setPath] = useState([]);
+    const [open, setOpen] =
+        useState(false);
 
-    const wrapperRef = useRef(null);
+    // active category path
+    const [path, setPath] =
+        useState<Category[]>([]);
 
+
+    const wrapperRef =
+        useRef<HTMLDivElement | null>(null);
+
+    // FETCH CATEGORIES
     useEffect(() => {
+
         fetch("/api/category/category-menu")
             .then(res => res.json())
-            .then(json => setData(json));
+            .then(json => setData(json))
+            .catch(err => console.error(err));
+
     }, []);
 
-    // close outside
+    // CLOSE ON OUTSIDE CLICK
     useEffect(() => {
 
-        const handleClickOutside = (e) => {
+        const handleClickOutside = (
+            e: MouseEvent
+        ) => {
+
             if (
                 wrapperRef.current &&
-                !wrapperRef.current.contains(e.target)
+                !wrapperRef.current.contains(
+                    e.target as Node
+                )
             ) {
                 setOpen(false);
                 setPath([]);
             }
         };
 
-        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener(
+            "mousedown",
+            handleClickOutside
+        );
 
-        return () =>
+        return () => {
             document.removeEventListener(
                 "mousedown",
                 handleClickOutside
             );
+        };
 
     }, []);
 
-    const handleMainClick = (cat) => {
+    // MAIN CATEGORY CLICK
+    const handleMainClick = (
+        cat: Category
+    ) => {
 
-        if (path[0]?.id === cat.id && open) {
+        if (
+            path[0]?.id === cat.id &&
+            open
+        ) {
             setOpen(false);
             setPath([]);
             return;
@@ -52,100 +84,189 @@ export default function CategoryMenu() {
         setPath([cat]);
     };
 
-    const handleCategoryClick = (category, level) => {
+    // CHILD CATEGORY CLICK
+    const handleCategoryClick = (
+        category: Category,
+        level: number
+    ) => {
 
-        const newPath = path.slice(0, level);
+        const newPath =
+            path.slice(0, level);
 
         newPath[level] = category;
 
         setPath(newPath);
     };
 
-    // build columns dynamically
-    const columns = [];
+    // BUILD COLUMNS
+    const columns: Category[][] = [];
 
     if (path.length > 0) {
 
-        // next columns
-        path.forEach((item) => {
-            // first column
-            columns.push(data);
+        columns.push(data);
+
+        path.forEach(item => {
 
             if (
                 item.categoryBreadcrumbChild &&
                 item.categoryBreadcrumbChild.length > 0
             ) {
-                columns.push(item.categoryBreadcrumbChild);
+                columns.push(
+                    item.categoryBreadcrumbChild
+                );
             }
-
         });
     }
 
     return (
         <div
-            className="w-full border-b bg-white"
             ref={wrapperRef}
+            className="
+                w-full
+                border-b
+                bg-white
+            "
         >
 
-            <div className="mx-auto max-w-7xl relative">
+            <div
+                className="
+                    mx-auto
+                    max-w-7xl
+                    relative
+                "
+            >
 
-                {/* TOP NAV */}
-                <div className="flex gap-6 overflow-x-auto border-b px-4 py-3 text-sm font-medium">
+                {/* TOP BAR */}
+                <div
+                    className="
+                        flex
+                        items-center
+                        justify-between
+                        gap-4
+                        border-b
+                        px-4
+                        py-3
+                    "
+                >
 
-                    {data.map((cat) => (
+                    {/* CATEGORY BUTTONS */}
+                    <div
+                        className="
+                            flex
+                            gap-3
+                            overflow-x-auto
+                            text-sm
+                            font-medium
+                        "
+                    >
 
-                        <button
-                            key={cat.id}
-                            onClick={() => handleMainClick(cat)}
-                            className={`whitespace-nowrap rounded-full px-3 py-1 transition ${
-                                path[0]?.id === cat.id
-                                    ? "bg-black text-white"
-                                    : "text-slate-600 hover:text-black"
-                            }`}
-                        >
-                            {cat.name}
-                        </button>
+                        {data.map(cat => (
 
-                    ))}
+                            <button
+                                key={cat.id}
+                                onClick={() =>
+                                    handleMainClick(cat)
+                                }
+                                className={`
+                                    whitespace-nowrap
+                                    rounded-full
+                                    px-4
+                                    py-2
+                                    transition
+                                    ${
+                                    path[0]?.id === cat.id
+                                        ? "bg-black text-white"
+                                        : "bg-white text-slate-600 hover:bg-slate-100 hover:text-black"
+                                }
+                                `}
+                            >
+                                {cat.name}
+                            </button>
+
+                        ))}
+
+                    </div>
+
+                    {/* BRANDS */}
+                    <div className="shrink-0">
+
+                        <BrandMenu
+                            selected={selectedBrands}
+                            setSelected={
+                                setSelectedBrands
+                            }
+                        />
+
+                    </div>
 
                 </div>
 
                 {/* MEGA MENU */}
                 {open && (
 
-                    <div className="absolute left-0 right-0 z-50 flex border bg-white shadow-lg overflow-x-auto">
+                    <div
+                        className="
+                            absolute
+                            left-0
+                            right-0
+                            z-50
+                            flex
+                            overflow-x-auto
+                            border
+                            border-t-0
+                            bg-white
+                            shadow-xl
+                        "
+                    >
 
-                        {columns.map((column, level) => (
+                        {columns.map(
+                            (column, level) => (
 
-                            <div
-                                key={level}
-                                className="min-w-[250px] border-r p-4"
-                            >
-                                <div className="max-h-[200px] overflow-y-auto pr-1">
+                                <div
+                                    key={level}
+                                    className="
+                                        min-w-[260px]
+                                        border-r
+                                        p-4
+                                    "
+                                >
 
-                                    <div className="space-y-1">
+                                    <div
+                                        className="
+                                            max-h-[400px]
+                                            overflow-y-auto
+                                            pr-1
+                                        "
+                                    >
 
-                                        {column.map((item) => {
+                                        <div className="space-y-1">
 
-                                            const isActive =
-                                                path[level]?.id === item.id;
-                                            return (
-                                                <CategoryMenuItem
-                                                    key={item.id}
-                                                    item={item}
-                                                    level={level}
-                                                    isActive={isActive}
-                                                    handleCategoryClick={handleCategoryClick}
-                                                />
-                                            );
-                                        })}
+                                            {column.map(item => {
+
+                                                const isActive =
+                                                    path[level]?.id === item.id;
+
+                                                return (
+                                                    <CategoryMenuItem
+                                                        key={item.id}
+                                                        item={item}
+                                                        level={level}
+                                                        isActive={isActive}
+                                                        handleCategoryClick={
+                                                            handleCategoryClick
+                                                        }
+                                                    />
+                                                );
+                                            })}
+
+                                        </div>
 
                                     </div>
 
                                 </div>
-                            </div>
 
-                        ))}
+                            )
+                        )}
 
                     </div>
 

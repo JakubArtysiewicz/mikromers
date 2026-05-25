@@ -13,26 +13,44 @@ export default function MainItemsPage() {
     const initialCategoryId =
         params.get("categoryId") || "";
 
+    const initialBrandId =
+        params.getAll("brandId").map(Number);
+
     const [inputValue, setInputValue] =
         useState(initialSearch);
 
     const [search, setSearch] =
         useState(initialSearch);
 
+
     const [categoryId, setCategoryId] =
         useState(initialCategoryId);
 
+    const [brandsId, setBrandsId] =
+        useState<number[]>([]);
+
     useEffect(() => {
 
-        const query = new URLSearchParams();
+        const query =
+            new URLSearchParams();
 
         if (search) {
             query.set("search", search);
         }
 
         if (categoryId) {
-            query.set("categoryId", categoryId);
+            query.set(
+                "categoryId",
+                categoryId
+            );
         }
+
+        brandsId.forEach(id => {
+            query.append(
+                "brandId",
+                String(id)
+            );
+        });
 
         window.history.replaceState(
             {},
@@ -40,7 +58,11 @@ export default function MainItemsPage() {
             `/items?${query.toString()}`
         );
 
-    }, [search, categoryId]);
+    }, [
+        search,
+        categoryId,
+        brandsId
+    ]);
 
     return (
         <MainLayout
@@ -52,6 +74,8 @@ export default function MainItemsPage() {
         >
             <CategoryMenu
                 setCategoryId={setCategoryId}
+                selectedBrand={brandsId}
+                setSelectedBrand={setBrandsId}
             />
 
             <div>
